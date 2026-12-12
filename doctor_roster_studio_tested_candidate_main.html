@@ -1,0 +1,857 @@
+<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Doctor Roster Studio · Blind Solver 10 min</title>
+<style>
+:root{--bg:#f4f6fa;--panel:#fff;--ink:#172033;--muted:#667085;--line:#e5e9f0;--blue:#315efb;--blue2:#edf1ff;--red:#c73535;--redbg:#fff0f0;--green:#16835d;--amber:#9a6700}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 Tahoma,Arial,sans-serif}button,input,select{font:inherit}button{cursor:pointer;border:1px solid var(--line);background:#fff;border-radius:9px;padding:8px 12px;color:var(--ink)}button.primary{background:var(--blue);color:#fff;border-color:var(--blue)}button.small{padding:5px 8px;font-size:12px}.top{background:#111b32;color:#fff;padding:16px 24px;font-weight:bold}.top small{display:block;color:#b8c4d9;font-weight:normal;font-size:11px}.wrap{max-width:1400px;margin:auto;padding:22px}.head{display:flex;justify-content:space-between;align-items:center;gap:12px}.head h1{margin:0;font-size:25px}.muted,.sub{color:var(--muted);font-size:12px}.layout{display:grid;grid-template-columns:220px 1fr;gap:15px;margin-top:18px}.nav,.panel{background:#fff;border:1px solid var(--line);border-radius:13px;box-shadow:0 7px 25px #1c2b4a0a}.nav{padding:9px;height:max-content;position:sticky;top:10px}.nav button{display:block;width:100%;text-align:left;border:0;margin:3px 0;background:transparent}.nav button.active{background:var(--blue2);color:var(--blue);font-weight:bold}.panel{padding:18px;margin-bottom:14px}.panel h2{font-size:17px;margin:0 0 4px}.sub{margin:0 0 15px}.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.field{display:flex;flex-direction:column;gap:5px}.field label{font-size:12px;font-weight:bold;color:#475467}.field input,.field select,.table input,.table select{padding:8px;border:1px solid var(--line);border-radius:8px;min-width:0;background:white}.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.between{justify-content:space-between}.calendar,.daypick{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.dayhead{text-align:center;color:var(--muted);font-size:11px}.day{min-height:55px;text-align:left;padding:5px;border:1px solid var(--line);border-radius:8px;background:#fff}.day.weekend{background:#f4f5f8}.day.holiday{background:var(--redbg);border-color:#f1caca;color:var(--red)}.day .tag{display:block;font-size:9px}.day.empty{border:0;background:transparent}.table{width:100%;border-collapse:collapse}.table th,.table td{text-align:left;padding:9px;border-bottom:1px solid var(--line);font-size:12px}.table th{color:var(--muted)}.table input,.table select{width:100%}.tablewrap{overflow:auto}.rule{border:1px solid var(--line);border-radius:10px;padding:11px;margin:8px 0;display:flex;justify-content:space-between;gap:12px;align-items:center}.rule small{display:block;color:var(--muted);font-size:11px}.chip{font-size:10px;border-radius:20px;padding:3px 8px;font-weight:bold}.hard{background:#fff0f0;color:#b42318}.soft{background:#fff7e3;color:#8a5b00}.notice{background:#fff7e3;color:#765400;padding:12px;border-radius:9px;font-size:12px}.success{background:#eaf8f1;color:#116345}.hidden{display:none!important}.daypick button.on{background:var(--blue);color:#fff}.daypick button{min-height:58px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:5px 3px}.daypick button.occupied-soft{background:#fff1c9;border:2px solid #d69b19;color:#805500;cursor:not-allowed;opacity:1}.daypick button.occupied-hard{background:#ffe1e1;border:2px solid #d14343;color:#9d2020;cursor:not-allowed;opacity:1}.daypick button:disabled{pointer-events:none}.daypick button.occupied-soft,.daypick button.occupied-soft.pick-holiday{background:#fff1c9!important;border:2px solid #d69b19!important;color:#805500!important;opacity:1!important;cursor:not-allowed!important}.daypick button.occupied-hard,.daypick button.occupied-hard.pick-holiday{background:#ffe1e1!important;border:2px solid #d14343!important;color:#9d2020!important;opacity:1!important;cursor:not-allowed!important}.daypick button.occupied-soft .pick-meta,.daypick button.occupied-hard .pick-meta{color:inherit!important}.daypick button.on.pick-holiday{background:var(--blue);border-color:var(--blue);color:#fff}.daypick .pick-day{font-weight:700;font-size:14px;line-height:1.2}.daypick .pick-meta{font-size:9px;line-height:1.25;text-align:center;white-space:normal;color:var(--muted)}.daypick button.on .pick-meta{color:#eaf0ff}.daypick button.pick-holiday{border-color:#e9b5b5;background:#fff5f5}.daypick button.pick-holiday .pick-meta{color:#b42318}.daypick button.on.pick-holiday{background:var(--blue);border-color:var(--blue)}.modalback{display:none;position:fixed;inset:0;background:#0008;align-items:center;justify-content:center;padding:14px;z-index:4}.modalback.show{display:flex}.modal{background:#fff;border-radius:14px;padding:20px;width:min(650px,100%);max-height:90vh;overflow:auto}.modalfoot{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin:17px 0}.step{background:#fff;border:1px solid var(--line);border-radius:9px;padding:8px;font-size:11px;color:var(--muted)}.step b{display:block;color:var(--ink)}.step:first-child{border-color:var(--blue);background:var(--blue2)}.footer{text-align:center;color:var(--muted);font-size:11px;padding:12px}
+/* Successful-roster dashboard inspired by the supplied ClinicalRota reference */
+.dash-shell{display:grid;grid-template-columns:minmax(0,1fr) 265px;gap:16px;align-items:start}
+.dash-main{min-width:0}.dash-side{display:flex;flex-direction:column;gap:12px}
+.dash-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.dash-kpi{background:#fff;border:1px solid var(--line);border-radius:11px;padding:15px;text-align:center}
+.dash-kpi b{display:block;font-size:27px;line-height:1.2;color:#bd632c}.dash-kpi:nth-child(2) b{color:var(--ink)}.dash-kpi:nth-child(3) b,.dash-kpi:nth-child(4) b{color:var(--green)}
+.dash-kpi span{font-size:11px;color:var(--muted)}
+.dash-calendar{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.dash-cal-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 15px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.dash-cal-head h2{margin:0;font-size:17px}.dash-tabs{display:flex;gap:5px;align-items:center}.dash-tabs button{padding:5px 9px;font-size:11px}.dash-tabs button.active{background:#bd632c;color:white;border-color:#bd632c}
+.dash-cal-scroll{overflow:auto}.dash-matrix{width:100%;border-collapse:collapse;min-width:640px}.dash-matrix th,.dash-matrix td{padding:7px 5px;border-bottom:1px solid #eee;text-align:center;font-size:11px;white-space:nowrap}.dash-matrix th:first-child,.dash-matrix td:first-child{text-align:left;position:sticky;left:0;background:#fff;z-index:1;min-width:130px}.dash-matrix thead th{background:#f0e8d9;color:#887f72}.dash-matrix .daynum{display:block;font-weight:700;font-size:12px;color:#514b43}.dash-matrix .weekday{display:block;font-size:9px;font-weight:400}.dash-matrix td.today-col,.dash-matrix th.today-col{background:#fff7ef}.dash-shift{display:inline-block;min-width:27px;padding:3px 5px;border-radius:5px;background:#e9edf5;color:#34445c;font-weight:bold;font-size:10px}.dash-empty{color:#c2c2c2}.dash-legend{display:flex;gap:12px;flex-wrap:wrap;padding:12px 15px;color:var(--muted);font-size:11px}
+.dash-card{background:#fff;border:1px solid var(--line);border-radius:11px;padding:14px}.dash-card h3{margin:0 0 9px;font-size:14px}.dash-status{border-left:4px solid var(--green)}.dash-status .status-pill{float:right;background:#eaf8f1;color:#267451;border-radius:20px;padding:3px 8px;font-size:10px}.dash-coverage-row{display:flex;justify-content:space-between;gap:8px;padding:9px 0;border-bottom:1px solid #eee;font-size:12px}.dash-coverage-row:last-child{border-bottom:0}.dash-actions{display:grid;gap:7px}.dash-actions button{width:100%;text-align:left;background:#f0e8d9;border:0;font-weight:bold;font-size:12px}
+.dash-empty-state{padding:20px;border:1px dashed var(--line);border-radius:10px;color:var(--muted);background:#fff}
+@media(max-width:900px){.dash-shell{grid-template-columns:1fr}.dash-side{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.dash-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.dash-side{grid-template-columns:1fr}.dash-kpi b{font-size:23px}}
+@media(max-width:760px){.wrap{padding:12px}.layout{grid-template-columns:1fr}.nav{position:static;display:flex;overflow:auto}.nav button{min-width:max-content;width:auto}.grid2,.grid3{grid-template-columns:1fr}.steps{grid-template-columns:repeat(2,1fr)}.head{align-items:flex-start;flex-direction:column}}
+
+.daypick button.occupied-unavailable,.daypick button.occupied-unavailable.pick-holiday{background:#fff1c9!important;border:2px solid #d69b19!important;color:#805500!important;opacity:1!important;cursor:not-allowed!important}
+.daypick button.occupied-work,.daypick button.occupied-work.pick-holiday{background:#dff4ed!important;border:2px solid #269879!important;color:#12634f!important;opacity:1!important;cursor:not-allowed!important}
+.daypick button.occupied-unavailable .pick-meta,.daypick button.occupied-work .pick-meta{color:inherit!important}
+</style></head><body><header class="top">✦ Doctor Roster Studio<small>ระบบกำหนดกฎและจัดตารางเวรแพทย์ · Visual Rule Builder</small></header><div class="wrap">
+<div class="head"><div><h1>จัดตารางเวรแพทย์</h1><div class="muted">ตั้งค่าด้วยการเลือก · เพิ่มกฎได้เอง · ตรวจสอบก่อนจัดเวร</div></div><div class="row"><button id="reset">เริ่มใหม่</button><button class="primary" id="save">บันทึกการตั้งค่า</button></div></div>
+<div class="steps"><div class="step"><b>01 · รอบเวร</b>เดือนและวันหยุด</div><div class="step"><b>02 · บุคลากร</b>รายชื่อและเป้าหมาย</div><div class="step"><b>03 · กฎ</b>ข้อห้ามและความต้องการ</div><div class="step"><b>04 · ตรวจสอบ</b>ตรวจความเป็นไปได้</div><div class="step"><b>05 · ผลลัพธ์</b>ตารางและรายงาน</div></div>
+<div class="layout"><aside class="nav"><button data-tab="dashboard">0　Dashboard</button><button class="active" data-tab="period">1　รอบเวรและปฏิทิน</button><button data-tab="staff">2　บุคลากร</button><button data-tab="rules">3　กฎและเงื่อนไข</button><button data-tab="checks">4　ตรวจสอบ</button><button data-tab="result">5　ตารางเวร</button></aside><main>
+<section id="dashboard" class="tab hidden">
+<div class="dash-kpis" id="dashMetrics"></div>
+<div class="dash-shell"><div class="dash-main">
+ <div class="dash-calendar"><div class="dash-cal-head"><h2 id="dashPeriod">Dashboard</h2><div class="dash-tabs"><button id="dashPrev" title="ก่อนหน้า">‹</button><button id="dashToday" class="active">2 สัปดาห์</button><button id="dashNext" title="ถัดไป">›</button></div></div>
+ <div class="dash-cal-scroll"><table class="dash-matrix"><thead id="dashCalHead"></thead><tbody id="dashCalBody"></tbody></table></div><div class="dash-legend" id="dashLegend"></div></div>
+ <div class="panel" style="margin-top:14px"><div class="row between"><div><h2>สรุปวันที่รับเวรคู่</h2><p class="sub">วันที่บุคลากรคนเดียวรับทั้งเวรในและเวรนอก</p></div><span class="chip" id="dashDoubleCount">—</span></div><div id="dashDoubleSummary" class="tablewrap"></div></div>
+ <div class="panel" style="margin-top:14px"><div class="row between"><div><h2>สรุปภาระงานรายบุคคล</h2><p class="sub">จำนวนเวรที่ Solver จัดให้ในเดือนนี้</p></div><button class="small" data-goto="result">ดูตารางเต็ม</button></div><div class="tablewrap"><table class="table"><thead><tr><th>บุคลากร</th><th>เวรใน</th><th>เวรนอก</th><th>วันหยุด</th><th>วันขึ้นเวร</th><th>รวมช่อง</th><th>เทียบเป้าหมายและแนวทางปรับ</th></tr></thead><tbody id="dashStaff"></tbody></table></div></div>
+ </div><aside class="dash-side">
+ <div class="dash-card dash-status"><span class="status-pill" id="dashStatusPill">ยังไม่จัด</span><h3>สถานะตารางเวร</h3><div class="muted" id="dashStatusText">ยังไม่มีผลการจัดตาราง</div><div class="muted" id="dashGenerated" style="margin-top:5px"></div><button class="primary" id="dashGoResult" style="width:100%;margin-top:12px">ดูตารางเวร</button></div>
+ <div class="dash-card"><h3 id="dashCoverageTitle">สรุปเวรในวันที่เลือก</h3><div id="dashCoverage"></div></div>
+ <div class="dash-card"><h3>ข้อมูลการจัดตาราง</h3><div id="dashRules"></div></div>
+ <div class="dash-card"><h3>ทางลัด</h3><div class="dash-actions"><button data-goto="period">รอบเวรและวันหยุด</button><button data-goto="staff">จัดการบุคลากร</button><button data-goto="rules">แก้ไขกฎและเงื่อนไข</button><button data-goto="checks">ตรวจสอบเงื่อนไข</button></div></div>
+ </aside></div>
+</section>
+<section id="period" class="tab"><div class="panel"><h2>รอบเวร</h2><p class="sub">เลือกเดือนและปี ระบบสร้างปฏิทินให้อัตโนมัติ</p><div class="grid3"><div class="field"><label>เดือน</label><select id="month"></select></div><div class="field"><label>ปี พ.ศ.</label><input id="year" type="number" value="2569"></div><div class="field"><label>จำนวนวัน</label><input id="ndays" disabled></div></div></div>
+<div class="panel"><h2>ปฏิทินวันหยุด</h2><p class="sub">คลิกวันที่เพื่อเพิ่ม/ลบวันหยุดพิเศษ</p><div class="row"><label><input id="sat" type="checkbox" checked> เสาร์หยุด</label><label><input id="sun" type="checkbox" checked> อาทิตย์หยุด</label><button class="primary" id="updateHolidays">อัปเดตวันหยุดจาก API</button></div><div id="holidayStatus" class="notice" style="margin-top:10px">ยังไม่ได้ดึงข้อมูลวันหยุดจาก API · กดอัปเดตเพื่อดึงตามปีที่เลือก</div><div id="calendar" class="calendar" style="margin-top:12px"></div><p class="sub">สีแดง = วันหยุดจาก API หรือวันหยุดพิเศษที่เพิ่มเอง · สีเทา = วันหยุดสุดสัปดาห์ · คลิกวันที่เพื่อเพิ่ม/ลบวันหยุดพิเศษของโรงพยาบาล</p><p class="sub">แหล่งข้อมูล: <a href="https://thailandformats.com/api/v1/holidays/2026" target="_blank" rel="noopener">Thailand Formats API</a> (ผู้ให้บริการภายนอก ไม่ใช่ API ของรัฐบาล) · วันหยุดพิเศษของโรงพยาบาลเก็บแยกและไม่ถูกลบเมื่ออัปเดต</p><div id="holidayList" class="sub"></div></div>
+<div class="panel"><h2>ประเภทเวร</h2><p class="sub">กำหนดจำนวนคนที่ต้องการในแต่ละเวรต่อวัน</p><div class="grid2"><div class="field"><label>เวรใน / คนต่อวัน</label><input id="inside" type="number" min="0" value="1"></div><div class="field"><label>เวรนอก / คนต่อวัน</label><input id="outside" type="number" min="0" value="1"></div></div><label><input type="checkbox" id="same" checked> อนุญาตคนเดียวกันรับเวรในและเวรนอกวันเดียวกัน (จำกัดตามกฎเวรคู่)</label></div></section>
+<section id="staff" class="tab hidden"><div class="panel"><div class="row between"><div><h2>บุคลากร</h2><p class="sub">กำหนดจำนวนวัน/ช่องที่ต้องได้ (บังคับ) และโควตาแยกประเภทเวร (เป้าหมายเสริม)</p></div><button class="primary" id="addStaff">＋ เพิ่มบุคลากร</button></div><div class="tablewrap"><table class="table"><thead><tr><th>รหัส</th><th>กลุ่ม</th><th>เป้าหมายบังคับ</th><th>หน่วย</th><th>เป้าเวรใน*</th><th>เป้าเวรนอก*</th><th>ใช้งาน</th><th></th></tr></thead><tbody id="staffRows"></tbody></table></div><div class="notice" style="margin-top:12px">เป้าหมายบังคับ: ต้องได้จำนวนตรงตามที่ระบุทุกคน · “วันขึ้นเวร” นับเวรใน+นอกวันเดียวกันเป็น 1 วัน · “ช่องเวร” นับแยกเวรในและเวรนอก · *โควตาเวรใน/นอกยังเป็นเป้าหมายเสริมแบบ Soft และเว้นว่างได้</div></div><div class="panel"><h2>กลุ่มบุคลากร</h2><div id="groups"></div><p class="sub">กลุ่ม A/B เป็นกลุ่มตั้งต้น สามารถย้ายคนระหว่างกลุ่มได้ในตารางด้านบน</p></div></section>
+<section id="rules" class="tab"><div class="panel"><div class="notice">ตุลาคม 2569: ระบบจะตรวจตารางจากภาพเป็นคำตอบตั้งต้นก่อน หากผ่าน Hard Constraints และเป้าหมายที่ตั้งไว้ จากนั้นจึงปรับสมดุลโดยไม่ละเมิดกฎ · วันขอไม่ขึ้นเวรเป็น Soft และอาจถูกจัดได้เมื่อจำเป็น</div></div><div class="panel"><div class="row between"><div><h2>Rule Builder</h2><p class="sub">วันขอไม่ขึ้นเวรตั้งเป็น Soft ได้: ระบบจะพยายามเลี่ยง แต่ยอมจัดได้เมื่อจำเป็น · Hard คือห้ามจัดเด็ดขาด</p></div><button class="primary" id="addRule">＋ เพิ่มเงื่อนไข</button></div><div id="ruleList"></div></div><div class="panel"><h2>กฎมาตรฐาน</h2><p class="sub">เปิด/ปิดและปรับค่ากฎได้</p><div id="standard"></div></div></section>
+<section id="checks" class="tab"><div class="panel"><h2>ตรวจสอบความเป็นไปได้</h2><p class="sub">ตรวจเป้าหมายบังคับรายคนและความขัดแย้งก่อนส่ง Solver</p><button class="primary" id="check">ตรวจสอบเงื่อนไข</button><div id="checkResult" style="margin-top:12px"><div class="notice">ยังไม่ได้ตรวจสอบ</div></div></div><div class="panel"><h2>Algorithm ที่ใช้ในระบบจริง</h2><div class="rule"><div><b>Constraint Modeling</b><small>แปลงกฎทุกข้อเป็นตัวแปรและข้อจำกัด</small></div><span class="chip">MODEL</span></div><div class="rule"><div><b>Backtracking Search</b><small>Minimum Remaining Values (MRV) และ Backtracking เพื่อหาตารางที่ผ่าน Hard Rules</small></div><span class="chip">SEARCH</span></div><div class="rule"><div><b>Optimization</b><small>Local Search / Simulated Annealing ลดความต่างของเวรใน-นอกและวันหยุด ภายใต้เป้าหมายจำนวนวัน/ช่องที่เป็น Hard Constraint</small></div><span class="chip">OPTIMIZE</span></div><div class="notice">Solver ในไฟล์นี้ทำงานในเบราว์เซอร์: Backtracking แบบรายวัน ใช้ bitmask ตรวจระยะห่าง/เป้าหมายอย่างรวดเร็ว และแบ่งการค้นหาเป็น batch เพื่อไม่ให้ timer ของ Browser หน่วงทุกขั้น จากนั้นใช้ Simulated Annealing ปรับสมดุลโดยตรวจ Hard Rules ซ้ำทุกครั้ง โหมด Blind Solver ไม่โหลดตารางคำตอบอ้างอิงหรือคะแนนเทียบเฉลย ใช้เวลาค้นหาสูงสุด 10 นาทีและเพดาน 30 ล้านสถานะ ระบบไม่รับประกันคำตอบที่ดีที่สุดทั่วโลก และเมื่อหมดทรัพยากรจะรายงาน UNKNOWN</div></div></section>
+<section id="result" class="tab"><div class="panel"><div class="row between"><div><h2>ตารางเวร</h2><p class="sub">คำนวณจากบุคลากร กฎรายเดือน วันหยุด และจำนวนเวรที่กำหนด</p></div><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="chip">Blind Solver · สูงสุด 10 นาที</span><button class="primary" id="generate">จัดตารางเวร</button><button id="cancelGenerate" disabled>หยุดค้นหา</button></div></div><div id="solverStatus" class="notice">ยังไม่มีผลการจัดเวร · กด “จัดตารางเวร” เพื่อเริ่มคำนวณ</div><div id="rosterOutput" style="margin-top:14px"></div><div class="row" style="margin-top:14px"><button id="exportRoster" disabled>ดาวน์โหลดตารางเวร CSV</button><button id="json">ส่งออกกฎเป็น JSON</button><button id="csv">ดาวน์โหลด CSV Template</button></div></div></section>
+</main></div><div class="footer">Prototype · การตั้งค่าถูกบันทึกในเบราว์เซอร์นี้เท่านั้น</div></div>
+<div class="modalback" id="modal"><div class="modal"><h3>เพิ่มเงื่อนไข</h3><div class="grid2"><div class="field"><label>ใช้กับ</label><select id="scope"><option value="person">บุคลากรรายคน</option><option value="group">กลุ่มบุคลากร</option><option value="all">ทุกคน</option></select></div><div class="field" id="targetWrap"><label>เลือกบุคลากร/กลุ่ม</label><select id="target"></select></div><div class="field"><label>ประเภทเงื่อนไข</label><select id="type"><option value="unavailable">ขอไม่ขึ้นเวร / ห้ามขึ้นเวรในวันที่เลือก</option><option value="required">ต้องขึ้นเวรในวันที่เลือก</option><option value="preferred">ต้องการขึ้นเวรในวันที่เลือก</option><option value="target_days">จำนวนวันขึ้นเวรเป้าหมาย</option><option value="target_slots">จำนวนช่องเวรเป้าหมาย</option><option value="spacing">ระยะห่างขั้นต่ำระหว่างวันขึ้นเวร</option><option value="consecutive">ห้ามขึ้นเวรติดกัน</option><option value="double">จำกัดเวรคู่ใน+นอก</option><option value="weekday">วันในสัปดาห์ที่ต้องการ</option></select></div><div class="field"><label>ความสำคัญ</label><select id="priority"><option value="hard">Hard · ห้ามละเมิด</option><option value="soft">Soft · พยายามให้ได้</option></select></div><div class="field hidden" id="valueWrap"><label id="valueLabel">ค่า</label><input type="number" id="value" value="1" min="0"></div><div class="field hidden" id="weekWrap"><label>วันในสัปดาห์</label><select id="week"><option value="1">จันทร์</option><option value="2">อังคาร</option><option value="3">พุธ</option><option value="4">พฤหัสบดี</option><option value="5">ศุกร์</option><option value="6">เสาร์</option><option value="0">อาทิตย์</option></select></div></div><div id="dateWrap" class="field" style="margin-top:12px"><label>เลือกวันที่ (เลือกได้หลายวัน)</label><div class="sub">สีเหลือง = ขอไม่ขึ้นเวรแล้ว · สีเขียว = ขอขึ้นเวรแล้ว · ทั้งสองสีเลือกซ้ำไม่ได้</div><div class="daypick" id="datePick"></div></div><div class="modalfoot"><button id="cancel">ยกเลิก</button><button class="primary" id="add">เพิ่มกฎนี้</button></div></div></div>
+<script>
+const $=x=>document.getElementById(x), months=['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'];
+// Guard browser storage: file:// contexts may deny localStorage in some browsers.
+const safeStorage={getItem(key){try{return window.localStorage.getItem(key)}catch(err){console.warn('Local storage unavailable:',err);return null}},setItem(key,value){try{window.localStorage.setItem(key,value);return true}catch(err){console.warn('Local storage unavailable:',err);return false}}};
+let staff=[...Array.from({length:6},(_,i)=>({id:'R'+(21+i),group:'A',target:6,unit:'days',targetInside:null,targetOutside:null,active:true})),...Array.from({length:3},(_,i)=>({id:'R'+(31+i),group:'B',target:5,unit:'days',targetInside:null,targetOutside:null,active:true}))];
+let cancelSolverRequested=false;
+let holidays=new Set(),apiHolidays={},customHolidays=new Set(),rosterResult=null,editingRuleIndex=null,rules=[
+{scope:'person',target:'R31',type:'unavailable',priority:'soft',dates:[9,10,11,14,22,23,24,25,31]},
+{scope:'person',target:'R32',type:'unavailable',priority:'soft',dates:[1,2,3,4,22,23,24,25,29,30,31]},
+{scope:'person',target:'R33',type:'unavailable',priority:'soft',dates:[4,9,10,11,16,17,18,24,25,31]},
+{scope:'person',target:'R21',type:'unavailable',priority:'soft',dates:[1,4,5,12,13,14,19,26,31]},
+{scope:'person',target:'R21',type:'weekday',priority:'soft',week:4},
+{scope:'person',target:'R22',type:'unavailable',priority:'soft',dates:[6,9,10,11,12,13,20]},
+{scope:'person',target:'R23',type:'unavailable',priority:'soft',dates:[1,7,11,17,21,24,25]},
+{scope:'person',target:'R24',type:'unavailable',priority:'soft',dates:[3,6,9,10,11,12,13,18,19,20,21,27]},
+{scope:'person',target:'R25',type:'unavailable',priority:'soft',dates:[17,18,22,23,24,25,30,31]},
+{scope:'person',target:'R26',type:'unavailable',priority:'soft',dates:[1,8,15,22,29]}],standard=[{id:'spacing',name:'ระยะห่างขั้นต่ำระหว่างวันขึ้นเวร',desc:'วันขึ้นเวรต้องห่างกันอย่างน้อย 2 วัน',value:2,on:true},{id:'double',name:'เวรคู่ใน+นอกวันเดียวกัน',desc:'จำกัดไม่เกิน 2 วันต่อคนต่อเดือน (ปรับได้ตามนโยบาย)',value:2,on:true},{id:'consecutive',name:'ห้ามขึ้นเวรติดกัน',desc:'ห้ามวันขึ้นเวรต่อเนื่อง',value:1,on:true}],picked=new Set();
+function days(){return new Date(+ $('year').value-543,+$('month').value+1,0).getDate()}
+function currentApiHolidays(){
+ const y=+$('year').value-543,m=+$('month').value+1,prefix=`${y}-${String(m).padStart(2,'0')}-`;
+ return Object.entries(apiHolidays).filter(([date])=>date.startsWith(prefix));
+}
+function rebuildHolidaySet(){
+ const n=days(),apiDays=currentApiHolidays().map(([date])=>+date.slice(-2));
+ holidays=new Set([...apiDays,...[...customHolidays].filter(d=>d>=1&&d<=n)]);
+}
+// Shared holiday/weekend predicate used by Dashboard and result rendering.
+function isOffDay(day){
+ const year=+$('year').value-543,month=+$('month').value,weekday=new Date(year,month,day).getDay();
+ return holidays.has(day)||(weekday===6&&$('sat').checked)||(weekday===0&&$('sun').checked);
+}
+function calendar(){
+ let n=days(),year=+$('year').value-543,month=+$('month').value,first=new Date(year,month,1).getDay();
+ let h=['อา','จ','อ','พ','พฤ','ศ','ส'].map(x=>`<div class="dayhead">${x}</div>`).join('');
+ $('ndays').value=n;rebuildHolidaySet();
+ for(let i=0;i<first;i++)h+='<div class="day empty"></div>';
+ for(let d=1;d<=n;d++){
+  let w=new Date(year,month,d).getDay(),wk=(w===0&&$('sun').checked)||(w===6&&$('sat').checked),iso=`${year}-${String(month+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+  let apiName=apiHolidays[iso]?.name||'',custom=customHolidays.has(d),isHoliday=!!apiName||custom;
+  let tag=apiName?apiName:(custom?'วันหยุดพิเศษ':(wk?'วันหยุดสุดสัปดาห์':''));
+  h+=`<button class="day ${wk?'weekend':''} ${isHoliday?'holiday':''}" data-d="${d}" title="${tag.replace(/"/g,'&quot;')}"><b>${d}</b><span class="tag">${tag}</span></button>`;
+ }
+ $('calendar').innerHTML=h;
+ $('calendar').querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{let d=+b.dataset.d;customHolidays.has(d)?customHolidays.delete(d):customHolidays.add(d);invalidateRoster();calendar();dashboardRender();saveMonth(true)});
+ renderHolidayList();
+}
+function renderHolidayList(){
+ const entries=currentApiHolidays().sort((a,b)=>a[0].localeCompare(b[0]));
+ $('holidayList').innerHTML=entries.length?'<b>วันหยุดจาก API ในเดือนนี้</b>'+entries.map(([date,v])=>`<div>• ${date.split('-').reverse().join('/')} — ${v.name}</div>`).join(''):'ยังไม่มีวันหยุดจาก API ในเดือนนี้';
+}
+async function updateThaiHolidays(){
+ const btn=$('updateHolidays'),status=$('holidayStatus'),beYear=+$('year').value,year=beYear-543;
+ if(!Number.isInteger(year)||year<2000||year>2100){status.textContent='กรุณาตรวจสอบปี พ.ศ. ที่เลือก';return}
+ btn.disabled=true;btn.textContent='กำลังดึงข้อมูล…';status.className='notice';status.textContent=`กำลังเรียก API สำหรับปี ${beYear}…`;
+ try{
+  const response=await fetch(`https://thailandformats.com/api/v1/holidays/${year}`,{headers:{'Accept':'application/json'}});
+  if(!response.ok)throw new Error(`HTTP ${response.status}`);
+  const payload=await response.json();
+  const rows=Array.isArray(payload)?payload:(payload.holidays||payload.data?.holidays||[]);
+  if(!Array.isArray(rows)||!rows.length)throw new Error('API ไม่ส่งรายการวันหยุดกลับมา');
+  const next={};
+  for(const item of rows){
+   let title=item.title||item.name_thai||item.localName||item.name||'วันหยุดราชการ';
+   let start=item.start_date||item.date||item.date_thai||item.startDate;
+   let finish=item.end_date||item.endDate||start;
+   if(!start)continue;
+   // Normalize ISO dates; API returns Gregorian YYYY-MM-DD.
+   const parseDate=x=>{if(typeof x!=='string')return null;const m=x.match(/^(\d{4})-(\d{2})-(\d{2})/);return m?{y:+m[1],m:+m[2],d:+m[3]}:null};
+   const a=parseDate(start),z=parseDate(finish)||a;if(!a||a.y!==year||z.y!==year)continue;
+   for(let t=new Date(Date.UTC(a.y,a.m-1,a.d));t<=new Date(Date.UTC(z.y,z.m-1,z.d));t.setUTCDate(t.getUTCDate()+1)){
+    const iso=`${t.getUTCFullYear()}-${String(t.getUTCMonth()+1).padStart(2,'0')}-${String(t.getUTCDate()).padStart(2,'0')}`;
+    next[iso]={name:title,source:'Thailand Formats API'};
+   }
+  }
+  // Correct known 2026 calendar discrepancies in this provider's feed against the published 2026 Thai holiday calendar.
+  if(year===2026){
+   delete next['2026-05-11'];delete next['2026-07-13'];
+   next['2026-05-13']={name:'วันพืชมงคล',source:'ตรวจเทียบปฏิทินวันหยุดไทย 2026'};
+   // Labour Day is generally a private-sector/bank holiday, not a government-office holiday.
+   delete next['2026-05-01'];
+  }
+  if(!Object.keys(next).length)throw new Error('ไม่พบวันหยุดที่ใช้ได้สำหรับปีนี้');
+  // Replace only API-imported data for the selected year; manually added hospital holidays remain untouched.
+  Object.keys(apiHolidays).forEach(k=>{if(k.startsWith(`${year}-`))delete apiHolidays[k]});
+  apiHolidays={...apiHolidays,...next};
+  const yearStore=JSON.parse(safeStorage.getItem('doctorRosterStudioHolidaysByYear')||'{}');yearStore[String(year)]=apiHolidays;safeStorage.setItem('doctorRosterStudioHolidaysByYear',JSON.stringify(yearStore));
+  calendar();dashboardRender();saveMonth(true);
+  status.className='notice success';status.textContent=`อัปเดตสำเร็จ ${Object.keys(next).length} วัน · ปี ${beYear} · ข้อมูลจาก Thailand Formats API (วันหยุดพิเศษของโรงพยาบาลไม่ได้ถูกลบ)`;
+ }catch(err){
+  status.className='notice';status.textContent=`ดึงข้อมูลไม่สำเร็จ: ${err.message} · ตรวจสอบการเชื่อมต่ออินเทอร์เน็ตแล้วลองอีกครั้ง`;
+ }finally{btn.disabled=false;btn.textContent='อัปเดตวันหยุดจาก API'}
+}
+function staffRender(){$('staffRows').innerHTML=staff.map((s,i)=>`<tr><td><input data-i="${i}" data-k="id" value="${escapeHtml(s.id)}"></td><td><select data-i="${i}" data-k="group"><option value="A" ${s.group==='A'?'selected':''}>A</option><option value="B" ${s.group==='B'?'selected':''}>B</option></select></td><td><input type="number" min="0" data-i="${i}" data-k="target" value="${s.target}"></td><td><select data-i="${i}" data-k="unit"><option value="days" ${s.unit==='days'?'selected':''}>วันขึ้นเวร</option><option value="slots" ${s.unit==='slots'?'selected':''}>ช่องเวร</option></select></td><td><input type="number" min="0" step="1" placeholder="อัตโนมัติ" data-i="${i}" data-k="targetInside" value="${s.targetInside??''}"></td><td><input type="number" min="0" step="1" placeholder="อัตโนมัติ" data-i="${i}" data-k="targetOutside" value="${s.targetOutside??''}"></td><td><input type="checkbox" data-i="${i}" data-k="active" ${s.active?'checked':''}></td><td><button class="small" data-del="${i}">ลบ</button></td></tr>`).join('');$('staffRows').querySelectorAll('[data-i]').forEach(e=>e.onchange=()=>{let s=staff[+e.dataset.i],k=e.dataset.k;s[k]=k==='target'?+e.value:k==='active'?e.checked:(k==='targetInside'||k==='targetOutside')?(e.value===''?null:+e.value):e.value;groupsRender();targets();invalidateRoster();saveMonth(true);dashboardRender()});$('staffRows').querySelectorAll('[data-del]').forEach(e=>e.onclick=()=>{staff.splice(+e.dataset.del,1);invalidateRoster();staffRender();groupsRender();targets();saveMonth(true);dashboardRender()});}
+function groupsRender(){let a=staff.filter(s=>s.group==='A'),b=staff.filter(s=>s.group==='B');$('groups').innerHTML=[['A',a,6],['B',b,5]].map(([g,x,t])=>`<div class="rule"><div><b>กลุ่ม ${g}</b><small>${x.map(s=>s.id).join(', ')||'ไม่มีสมาชิก'} · เป้าหมายเริ่มต้น ${t} วัน/คน</small></div><span class="chip">${x.length} คน</span></div>`).join('')}
+const names={unavailable:'ห้ามขึ้นเวร',required:'ต้องขึ้นเวร',preferred:'ต้องการขึ้นเวร',target_days:'เป้าหมายจำนวนวัน',target_slots:'เป้าหมายจำนวนช่องเวร',spacing:'ระยะห่างขั้นต่ำ',consecutive:'ห้ามขึ้นเวรติดกัน',double:'จำกัดเวรคู่',weekday:'วันในสัปดาห์ที่ต้องการ'};
+function rulesRender(){$('ruleList').innerHTML=rules.map((r,i)=>{let who=r.scope==='all'?'ทุกคน':r.scope==='group'?'กลุ่ม '+r.target:r.target,label=r.type==='unavailable'&&r.priority==='soft'?'ขอไม่ขึ้นเวร (ยืดหยุ่น)':names[r.type],detail=r.dates?'วันที่ '+r.dates.join(', '):r.week!==undefined?'ทุกวัน'+['อาทิตย์','จันทร์','อังคาร','พุธ','พฤหัสบดี','ศุกร์','เสาร์'][r.week]:r.value!==undefined?'ค่า '+r.value:'';return `<div class="rule"><div><b>${label} <span class="chip ${r.priority}">${r.priority==='hard'?'Hard':'Soft'}</span></b><small>${who} ${detail}</small></div><div class="row"><button class="small" data-editrule="${i}">แก้ไข</button><button class="small" data-delrule="${i}">ลบ</button></div></div>`}).join('')||'<div class="notice">ยังไม่มีกฎ</div>';$('ruleList').querySelectorAll('[data-editrule]').forEach(b=>b.onclick=()=>openModal(+b.dataset.editrule));$('ruleList').querySelectorAll('[data-delrule]').forEach(b=>b.onclick=()=>{if(!confirm('ยืนยันลบ Rule นี้หรือไม่?'))return;rules.splice(+b.dataset.delrule,1);invalidateRoster();rulesRender();dashboardRender();saveMonth(true)})}
+function standardRender(){$('standard').innerHTML=standard.map(r=>`<div class="rule"><div><b>${r.name}</b><small>${r.desc}</small><input style="width:90px;margin-top:6px" type="number" min="0" value="${r.value}" data-val="${r.id}"></div><label><input type="checkbox" data-on="${r.id}" ${r.on?'checked':''}> ใช้งาน</label></div>`).join('');$('standard').querySelectorAll('[data-val]').forEach(e=>e.onchange=()=>standard.find(x=>x.id===e.dataset.val).value=+e.value);$('standard').querySelectorAll('[data-on]').forEach(e=>e.onchange=()=>standard.find(x=>x.id===e.dataset.on).on=e.checked)}
+function targets(){let s=$('target');s.innerHTML='';if($('scope').value==='person')staff.forEach(x=>s.add(new Option(x.id,x.id)));else ['A','B'].forEach(x=>s.add(new Option('กลุ่ม '+x,x)))}
+function escapeHtml(value){return String(value).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]))}
+function dateRuleMeta(day){
+ const year=+$('year').value-543,month=+$('month').value;
+ const date=new Date(year,month,day),weekdays=['อาทิตย์','จันทร์','อังคาร','พุธ','พฤหัสบดี','ศุกร์','เสาร์'];
+ const weekday=weekdays[date.getDay()],iso=`${year}-${String(month+1).padStart(2,'0')}-${String(day).padStart(2,'0')}`;
+ const apiName=apiHolidays[iso]?.name||'',custom=customHolidays.has(day);
+ const weekend=(date.getDay()===0&&$('sun').checked)||(date.getDay()===6&&$('sat').checked);
+ const yearPrefix=`${year}-`,apiLoaded=Object.keys(apiHolidays).some(k=>k.startsWith(yearPrefix));
+ let status=apiName?'วันหยุดราชการ':custom?'วันหยุดพิเศษของหน่วยงาน':weekend?'วันหยุดสุดสัปดาห์':apiLoaded?'วันทำการ':'ยังไม่โหลดข้อมูลวันหยุดราชการ';
+ let detail=apiName|| (custom?'กำหนดเอง':weekend?'เสาร์/อาทิตย์':'');
+ return {weekday,status,detail,isHoliday:!!(apiName||custom||weekend)};
+}
+function renderRuleDatePicker(){
+ const count=days(),scope=$('scope').value,target=scope==='all'?'all':$('target').value,type=$('type').value;
+ const occupied=new Map();
+ // Track date requests by intent, not only by the currently selected rule type:
+ // unavailable = ขอไม่ขึ้นเวร; required/preferred = ขอขึ้นเวร.
+ rules.forEach((r,i)=>{
+  if(i===editingRuleIndex||r.scope!==scope||r.target!==target)return;
+  const kind=r.type==='unavailable'?'unavailable':(['required','preferred','weekday'].includes(r.type)?'work':null);
+  if(!kind)return;
+  // Date-based requests occupy their exact dates. A weekday preference occupies
+  // every matching calendar date in this month (e.g. every Thursday).
+  const ruleDays=r.type==='weekday'
+   ? Array.from({length:count},(_,idx)=>idx+1).filter(day=>new Date(+$('year').value-543,+$('month').value,day).getDay()===r.week)
+   : (r.dates||[]);
+  ruleDays.forEach(day=>{
+   const priority=r.priority||'soft',previous=occupied.get(day);
+   // A no-work request takes precedence over a work request; within the same
+   // intent, Hard takes precedence over Soft.
+   if(!previous||kind==='unavailable'||(previous.kind==='work'&&kind==='work'&&priority==='hard'&&previous.priority!=='hard'))occupied.set(day,{kind,priority});
+  });
+ });
+ $('datePick').innerHTML=Array.from({length:count},(_,i)=>{
+  const day=i+1,m=dateRuleMeta(day),entry=occupied.get(day),blocked=!!entry&&!picked.has(day);
+  const cls=[m.isHoliday?'pick-holiday':'',picked.has(day)?'on':'',blocked?(entry.kind==='unavailable'?'occupied-unavailable':'occupied-work'):''].filter(Boolean).join(' ');
+  const status=blocked?(entry.kind==='unavailable'?'ขอไม่ขึ้นเวรแล้ว':'ขอขึ้นเวรแล้ว'):m.status;
+  return `<button type="button" data-p="${day}" class="${cls}" ${blocked?'disabled':''} title="${escapeHtml(m.weekday+' · '+status+(m.detail?' · '+m.detail:''))}"><span class="pick-day">${day}</span><span class="pick-meta">${m.weekday}<br>${status}${m.detail&&m.detail!=='เสาร์/อาทิตย์'&&m.detail!=='กำหนดเอง'?`<br>${escapeHtml(m.detail)}`:''}</span></button>`;
+ }).join('');
+ $('datePick').querySelectorAll('[data-p]:not(:disabled)').forEach(b=>b.onclick=()=>{
+  const d=+b.dataset.p;picked.has(d)?picked.delete(d):picked.add(d);renderRuleDatePicker();
+ });
+}
+
+function modalForm(){let t=$('type').value;$('dateWrap').classList.toggle('hidden',!['unavailable','required','preferred'].includes(t));$('valueWrap').classList.toggle('hidden',!['target_days','target_slots','spacing','consecutive','double'].includes(t));$('weekWrap').classList.toggle('hidden',t!=='weekday');$('targetWrap').classList.toggle('hidden',$('scope').value==='all');$('valueLabel').textContent=({target_days:'จำนวนวัน',target_slots:'จำนวนช่องเวร',spacing:'วันขั้นต่ำระหว่างเวร',consecutive:'จำนวนวันติดกัน',double:'จำนวนเวรคู่สูงสุด'})[t]||'ค่า';targets()}
+function openModal(index=null){editingRuleIndex=Number.isInteger(index)?index:null;picked.clear();const r=editingRuleIndex===null?null:rules[editingRuleIndex];$('scope').value=r?.scope||'person';$('type').value=r?.type||'unavailable';$('priority').value=r?.priority||'soft';modalForm();if(r){$('target').value=r.target||'all';$('value').value=r.value??1;$('week').value=r.week??1;(r.dates||[]).forEach(d=>picked.add(d));}renderRuleDatePicker();$('modal').querySelector('h3').textContent=r?'แก้ไขเงื่อนไข':'เพิ่มเงื่อนไข';$('add').textContent=r?'ยืนยันบันทึกการแก้ไข':'ยืนยันเพิ่มกฎ';$('modal').classList.add('show')}
+function config(){return{rosterResult,period:{month:+$('month').value+1,year:+$('year').value,holidays:[...holidays],apiHolidays,customHolidays:[...customHolidays],weekends:{saturday:$('sat').checked,sunday:$('sun').checked}},shifts:{inside:+$('inside').value,outside:+$('outside').value,allowSamePersonSameDay:$('same').checked},staff,rules,standardRules:standard}}
+function download(name,data){let a=document.createElement('a'),u=URL.createObjectURL(new Blob([data],{type:'text/plain;charset=utf-8'}));a.href=u;a.download=name;a.click();URL.revokeObjectURL(u)}
+function checks(){let n=days(),slots=n*(+$('inside').value + +$('outside').value),act=staff.filter(s=>s.active),sumDays=act.filter(s=>s.unit==='days').reduce((x,s)=>x+s.target,0),sumSlots=act.filter(s=>s.unit==='slots').reduce((x,s)=>x+s.target,0),html=`<div class="rule"><div><b>ช่องเวรที่ต้องจัด</b><small>${n} วัน × (${ $('inside').value} เวรใน + ${$('outside').value} เวรนอก)</small></div><b>${slots}</b></div><div class="rule"><div><b>เป้าหมายที่กำหนด</b><small>วันขึ้นเวรรวม ${sumDays} · ช่องเวรรวม ${sumSlots} (ยังไม่รวมผลจากการซ้อนเวรคู่)</small></div><b>${act.length} คน</b></div>`;let req=rules.filter(r=>r.type==='required'&&r.priority==='hard');for(let r of req){let people=r.scope==='person'?[r.target]:act.filter(s=>r.scope==='all'||s.group===r.target).map(s=>s.id);let bad=(r.dates||[]).filter(d=>people.every(p=>rules.some(x=>x.type==='unavailable'&&x.priority==='hard'&&x.scope==='person'&&x.target===p&&(x.dates||[]).includes(d))));if(bad.length)html+=`<div class="notice" style="background:#fff0f0;color:#a22">ขัดแย้ง: วันที่ ${bad.join(', ')} ต้องขึ้นเวร แต่ไม่มีผู้มีสิทธิ์รับเวร</div>`}html+='<div class="notice">นี่เป็นการตรวจยอดรวมและความขัดแย้งเบื้องต้นเท่านั้น ยังไม่ใช่การพิสูจน์ feasibility ของทั้งโจทย์</div>';$('checkResult').innerHTML=html}
+
+function invalidateRoster(){if(rosterResult){rosterResult=null;$('solverStatus').className='notice';$('solverStatus').textContent='การตั้งค่ามีการเปลี่ยนแปลง · กรุณาจัดตารางใหม่เพื่อให้ผลลัพธ์ตรงกับกฎล่าสุด';renderRoster()}}
+function ruleApplies(r,p){return r.scope==='all'||(r.scope==='person'&&r.target===p.id)||(r.scope==='group'&&r.target===p.group)}
+async function generateRoster(){
+ // Phase 1: find a roster satisfying every enabled Hard Rule.
+ // Phase 2: improve the complete roster using shift-type, weekend and total-workload fairness.
+ const active=staff.filter(p=>p.active),n=days(),year=+$('year').value-543,month=+$('month').value;
+ const inside=+$('inside').value,outside=+$('outside').value;
+ const fail=(msg,details=[])=>{$('solverStatus').className='notice';$('solverStatus').textContent=msg;$('rosterOutput').innerHTML=details.length?`<div class="notice" style="margin-top:12px"><b>จุดที่ติดขัดจากการตรวจสอบ</b><ul>${details.map(x=>`<li>${escapeHtml(x)}</li>`).join('')}</ul><small>รายการนี้เป็นสาเหตุ/จุดเสี่ยงที่ตรวจพบ ไม่ใช่การยืนยันว่ามีสาเหตุเดียว</small></div>`:'';$('exportRoster').disabled=true;rosterResult=null;saveMonth(true)};
+ if(!active.length)return fail('ไม่สามารถจัดเวรได้: ไม่มีบุคลากรที่เปิดใช้งาน');
+ if(!Number.isInteger(inside)||!Number.isInteger(outside)||inside<0||outside<0||inside+outside===0)return fail('กรุณาตรวจสอบจำนวนเวรในและเวรนอก');
+ const invalidTargets=active.filter(p=>p.target===null||p.target===undefined||p.target===''||!Number.isInteger(Number(p.target))||Number(p.target)<0);
+ if(invalidTargets.length)return fail('เป้าหมายบังคับต้องเป็นจำนวนเต็มตั้งแต่ 0 ขึ้นไป',invalidTargets.map(p=>`${p.id}: ค่าเป้าหมายไม่ถูกต้อง (${p.target})`));
+ const slots=[];
+ for(let d=1;d<=n;d++){for(let i=0;i<inside;i++)slots.push({day:d,shift:'เวรใน',index:i});for(let i=0;i<outside;i++)slots.push({day:d,shift:'เวรนอก',index:i})}
+ const enabled=id=>standard.find(x=>x.id===id&&x.on);
+ const gap=enabled('spacing')?Math.max(0,+enabled('spacing').value):0;
+ const noConsecutive=!!enabled('consecutive');
+ const maxDoubles=enabled('double')?Math.max(0,+enabled('double').value):Infinity;
+ const hardTarget=(p,type)=>{
+  // The main staff target is mandatory: days means exact distinct workdays;
+  // slots means exact assignments. Explicit Hard target rules add constraints too.
+  const fieldType=p.unit==='days'?'target_days':'target_slots';
+  const fieldValue=p.target===null||p.target===undefined||p.target===''?null:Number(p.target);
+  const ruleValues=rules.filter(r=>r.type===type&&r.priority==='hard'&&ruleApplies(r,p)).map(r=>Number(r.value));
+  const values=[...(type===fieldType&&fieldValue!==null&&Number.isFinite(fieldValue)?[fieldValue]:[]),...ruleValues];
+  return values.length?values[values.length-1]:null;
+ };
+ const targetConflicts=[];
+ for(const p of active){
+  for(const type of ['target_days','target_slots']){
+   const fieldType=p.unit==='days'?'target_days':'target_slots';
+   const fieldValue=p.target===null||p.target===undefined||p.target===''?null:Number(p.target);
+   const ruleValues=rules.filter(r=>r.type===type&&r.priority==='hard'&&ruleApplies(r,p)).map(r=>Number(r.value));
+   if(new Set(ruleValues).size>1)targetConflicts.push(`${p.id}: มี Hard Rule ${type==='target_days'?'จำนวนวัน':'จำนวนช่อง'} หลายค่าไม่ตรงกัน (${ruleValues.join(', ')})`);
+   if(type===fieldType&&fieldValue!==null&&Number.isFinite(fieldValue)&&ruleValues.some(v=>v!==fieldValue))
+    targetConflicts.push(`${p.id}: เป้าหมายบังคับในหน้าบุคลากร ${fieldValue} ${type==='target_days'?'วัน':'ช่อง'} ขัดกับ Hard Rule ${ruleValues.join(', ')}`);
+  }
+ }
+ if(targetConflicts.length)return fail('เป้าหมายบังคับขัดแย้งกัน กรุณาแก้ให้ตรงกันก่อนจัดเวร',targetConflicts);
+ const weekdayOf=d=>new Date(year,month,d).getDay();
+ const isOffDay=d=>holidays.has(d)||(weekdayOf(d)===6&&$('sat').checked)||(weekdayOf(d)===0&&$('sun').checked);
+ const isHardUnavailable=(p,d)=>rules.some(r=>r.type==='unavailable'&&r.priority==='hard'&&ruleApplies(r,p)&&(r.dates||[]).includes(d));
+ // Hard work requests are mandatory assignments. Expand weekday requests into
+ // every matching date in the active month; never interpret them as unavailable.
+ const hardReq=rules.filter(r=>['required','preferred','weekday'].includes(r.type)&&r.priority==='hard').flatMap(r=>{
+  const requestDays=r.type==='weekday'?Array.from({length:n},(_,i)=>i+1).filter(day=>weekdayOf(day)===r.week):(r.dates||[]);
+  return requestDays.map(day=>({rule:r,day}));
+ });
+ const shiftNames=['เวรใน','เวรนอก'];
+ const availableDays=new Map(active.map(p=>[p.id,Array.from({length:n},(_,i)=>i+1).filter(d=>!isHardUnavailable(p,d))]));
+ const availableOffDays=new Map(active.map(p=>[p.id,availableDays.get(p.id).filter(isOffDay)]));
+ const workloadWeight=p=>{
+  const configured=Math.max(0,Number(p.target)||0);
+  const available=availableDays.get(p.id).length;
+  return Math.max(0.01,Math.min(available,configured>0?configured:1));
+ };
+ // Soft targets for each shift are computed from target workload and feasible dates.
+ // Explicit per-person targets (optional fields in the staff table) override the automatic share.
+ function makeShiftTargets(shift,total){
+  const key=shift==='เวรใน'?'targetInside':'targetOutside';
+  const fixed=active.filter(p=>p[key]!==null&&p[key]!==undefined&&p[key]!==''&&Number.isFinite(+p[key])&&+p[key]>=0);
+  const automatic=active.filter(p=>!fixed.includes(p));
+  const out=new Map(active.map(p=>[p.id,0]));
+  let fixedTotal=fixed.reduce((s,p)=>s+(+p[key]),0);
+  if(fixedTotal>total&&fixedTotal>0){const factor=total/fixedTotal;fixed.forEach(p=>out.set(p.id,(+p[key])*factor));return out;}
+  fixed.forEach(p=>out.set(p.id,+p[key]));
+  let remaining=total-fixedTotal;
+  if(!automatic.length){
+   const sum=fixed.reduce((s,p)=>s+(+p[key]),0)||1;
+   fixed.forEach(p=>out.set(p.id,(+p[key])*total/sum));
+   return out;
+  }
+  const weightSum=automatic.reduce((s,p)=>s+workloadWeight(p),0)||automatic.length;
+  automatic.forEach(p=>out.set(p.id,remaining*workloadWeight(p)/weightSum));
+  return out;
+ }
+ const shiftTotals=new Map(shiftNames.map(sh=>[sh,slots.filter(s=>s.shift===sh).length]));
+ const shiftTargets=new Map(shiftNames.map(sh=>[sh,makeShiftTargets(sh,shiftTotals.get(sh))]));
+ const weekendSlots=slots.filter(s=>isOffDay(s.day)).length;
+ const weekendWeightSum=active.reduce((s,p)=>s+Math.max(0.01,Math.min(availableOffDays.get(p.id).length,Math.max(0.01,Number(p.target)||1))),0);
+ const weekendTargets=new Map(active.map(p=>[p.id,weekendSlots*Math.max(0.01,Math.min(availableOffDays.get(p.id).length,Math.max(0.01,Number(p.target)||1)))/weekendWeightSum]));
+ const assignments=[],byPerson=new Map(active.map(p=>[p.id,[]]));
+ const stats=new Map(active.map(p=>[p.id,{slots:0,days:new Set(),doubleDays:new Set()}]));
+ const assignedSlot=sl=>assignments.some(a=>a.day===sl.day&&a.shift===sl.shift&&a.index===sl.index);
+ function can(p,sl){
+  if(isHardUnavailable(p,sl.day))return false;
+  const own=byPerson.get(p.id),same=own.filter(a=>a.day===sl.day);
+  if(same.some(a=>a.shift===sl.shift)||(!$('same').checked&&same.length))return false;
+  if(own.some(a=>a.day!==sl.day&&gap&&Math.abs(a.day-sl.day)<gap))return false;
+  if(noConsecutive&&own.some(a=>Math.abs(a.day-sl.day)===1))return false;
+  const st=stats.get(p.id),double=same.some(a=>a.shift!==sl.shift);
+  if(double&&!st.doubleDays.has(sl.day)&&st.doubleDays.size>=maxDoubles)return false;
+  const td=hardTarget(p,'target_days'),ts=hardTarget(p,'target_slots');
+  if(td!==null&&!st.days.has(sl.day)&&st.days.size>=td)return false;
+  if(ts!==null&&st.slots>=ts)return false;
+  return true;
+ }
+ const deadEnds=[],pruneCounts={};
+ function notePrune(reason){pruneCounts[reason]=(pruneCounts[reason]||0)+1}
+ function rejectionReason(p,sl){
+  if(isHardUnavailable(p,sl.day))return 'ติด Hard Rule ห้ามขึ้นเวรในวัน/วันที่กำหนด';
+  const own=byPerson.get(p.id),same=own.filter(a=>a.day===sl.day);
+  if(same.some(a=>a.shift===sl.shift))return 'คนนี้รับเวรประเภทเดียวกันในวันเดียวกันแล้ว';
+  if(!$('same').checked&&same.length)return 'ไม่อนุญาตให้รับเวรในและนอกวันเดียวกัน';
+  if(own.some(a=>a.day!==sl.day&&gap&&Math.abs(a.day-sl.day)<gap))return `ระยะห่างขั้นต่ำ ${gap} วัน`;
+  if(noConsecutive&&own.some(a=>Math.abs(a.day-sl.day)===1))return 'กฎห้ามขึ้นเวรติดกัน';
+  const st=stats.get(p.id),double=same.some(a=>a.shift!==sl.shift);
+  if(double&&!st.doubleDays.has(sl.day)&&st.doubleDays.size>=maxDoubles)return `จำกัดเวรคู่ไม่เกิน ${maxDoubles} วัน`;
+  const td=hardTarget(p,'target_days'),ts=hardTarget(p,'target_slots');
+  if(td!==null&&!st.days.has(sl.day)&&st.days.size>=td)return `ถึงเป้าหมาย Hard จำนวน ${td} วันแล้ว`;
+  if(ts!==null&&st.slots>=ts)return `ถึงเป้าหมาย Hard จำนวน ${ts} ช่องแล้ว`;
+  return 'ข้อจำกัดอื่น';
+ }
+ function staticDiagnostics(){
+  const out=[];
+  for(const sl of slots){const eligible=active.filter(p=>!isHardUnavailable(p,sl.day));if(!eligible.length)out.push(`วันที่ ${sl.day} ${sl.shift}: ไม่มีบุคลากรที่ผ่าน Hard Rule ห้ามขึ้นเวร`);}
+  hardReq.forEach(q=>{const eligible=active.filter(p=>ruleApplies(q.rule,p)&&!isHardUnavailable(p,q.day));if(!eligible.length)out.push(`Rule ต้องขึ้นเวรวันที่ ${q.day}: ไม่มีคนที่อยู่ในขอบเขตกฎและไม่ติด Hard Rule อื่น`);});
+  for(const p of active){const td=hardTarget(p,'target_days'),ts=hardTarget(p,'target_slots');if(td!==null&&td>n)out.push(`${p.id}: เป้าหมายบังคับ ${td} วัน มากกว่าจำนวนวันในเดือน (${n})`);if(ts!==null&&ts>slots.length)out.push(`${p.id}: เป้าหมายบังคับ ${ts} ช่อง มากกว่าช่องเวรทั้งหมด (${slots.length})`);const blocked=availableDays.get(p.id).length;if(td!==null&&td>blocked)out.push(`${p.id}: ต้องขึ้น ${td} วัน แต่มีวันที่ผ่าน Hard Rule เพียง ${blocked} วัน`);out.push(`${p.id}: มีวันที่รับเวรได้ตาม Hard Rule ${blocked}/${n} วัน`);}
+  return out;
+ }
+ function reqPossible(){
+  return hardReq.every(q=>assignments.some(a=>a.day===q.day&&ruleApplies(q.rule,a.person))||slots.some(sl=>sl.day===q.day&&!assignedSlot(sl)&&active.some(p=>ruleApplies(q.rule,p)&&can(p,sl))));
+ }
+ function targetsPossible(){
+  const left=slots.length-assignments.length;
+  for(const p of active){const st=stats.get(p.id),td=hardTarget(p,'target_days'),ts=hardTarget(p,'target_slots');
+   if(td!==null&&st.days.size>td||ts!==null&&st.slots>ts)return false;
+   // Upper bounds on remaining distinct days/slots make this pruning safe.
+   const possibleNewDays=availableDays.get(p.id).filter(d=>!st.days.has(d)&&!byPerson.get(p.id).some(a=>a.day!==d&&gap&&Math.abs(a.day-d)<gap)&&(!noConsecutive||!byPerson.get(p.id).some(a=>Math.abs(a.day-d)===1))).length;
+   if(td!==null&&st.days.size+Math.min(left,possibleNewDays)<td)return false;
+   if(ts!==null&&st.slots+left<ts)return false;
+  }return true;
+ }
+ function incrementalCost(p,sl){
+  const st=stats.get(p.id),own=byPerson.get(p.id),isNewDay=!st.days.has(sl.day);
+  const shiftCount=own.filter(a=>a.shift===sl.shift).length,target=shiftTargets.get(sl.shift).get(p.id)||0;
+  const before=(shiftCount-target)**2/(target+0.75),after=(shiftCount+1-target)**2/(target+0.75);
+  const metric=p.unit==='slots'?st.slots:st.days.size,metricAfter=metric+(p.unit==='slots'||isNewDay?1:0);
+  const weekendCount=own.filter(a=>isOffDay(a.day)).length,weekendTarget=weekendTargets.get(p.id)||0;
+  const weekendBefore=(weekendCount-weekendTarget)**2/(weekendTarget+0.75),weekendAfter=(weekendCount+(isOffDay(sl.day)?1:0)-weekendTarget)**2/(weekendTarget+0.75);
+  let v=18*(after-before)+9*(weekendAfter-weekendBefore);
+  for(const r of rules)if(ruleApplies(r,p)){
+   if(r.type==='unavailable'&&r.priority==='soft'&&(r.dates||[]).includes(sl.day))v+=80;
+   if((r.type==='preferred'||r.type==='required')&&r.priority==='soft'&&(r.dates||[]).includes(sl.day)&&!own.some(a=>a.day===sl.day))v-=16;
+   if(r.type==='weekday'&&r.priority==='soft'&&r.week===weekdayOf(sl.day))v-=4;
+  }
+  return v;
+ }
+ // Search by whole day rather than one slot at a time. This removes many
+ // symmetric branches (inside/outside slots on the same date) and lets the
+ // solver reason about a double-duty day as one decision.
+ let nodes=0,limit=30000000,result=null,currentSlot=null;
+ // Blind search: 10 minutes, with a high node ceiling. This is a resource cap, not a promise of feasibility.
+ const timeLimitMs=10*60*1000,startedAt=performance.now();
+ const slotsByDay=new Map(Array.from({length:n},(_,i)=>[i+1,slots.filter(sl=>sl.day===i+1)]));
+ const patternsByDay=new Map();
+ function buildDayPatterns(day){
+  const daySlots=slotsByDay.get(day)||[],out=[],partial=[];
+  const ordered=[...daySlots].sort((a,b)=>active.filter(p=>!isHardUnavailable(p,day)).length-active.filter(p=>!isHardUnavailable(p,day)).length || a.index-b.index);
+  function visit(i){
+   if(i===ordered.length){
+    const relevant=hardReq.filter(q=>q.day===day);
+    if(relevant.every(q=>partial.some(a=>ruleApplies(q.rule,a.person))))out.push(partial.map(a=>({...a})));
+    return;
+   }
+   const sl=ordered[i];
+   for(const person of active){
+    if(isHardUnavailable(person,day))continue;
+    const same=partial.filter(a=>a.person.id===person.id);
+    if(same.some(a=>a.shift===sl.shift))continue;
+    if(!$('same').checked&&same.length)continue;
+    if(same.length&&!same.some(a=>a.shift!==sl.shift))continue;
+    // The current app has one inside and one outside slot by default. Keep
+    // support for multiple slots per shift while never assigning duplicate
+    // slots of the same shift to one person on a single day.
+    const doubleNow=same.some(a=>a.shift!==sl.shift);
+    if(doubleNow&&maxDoubles<1)continue;
+    partial.push({...sl,person});visit(i+1);partial.pop();
+   }
+  }
+  visit(0);return out;
+ }
+ for(let d=1;d<=n;d++)patternsByDay.set(d,buildDayPatterns(d));
+ const exactDayTotal=active.filter(p=>p.unit==='days').reduce((sum,p)=>sum+Number(hardTarget(p,'target_days')??0),0);
+ const allHaveDayTargets=active.every(p=>p.unit==='days'&&hardTarget(p,'target_days')!==null);
+ const requiredExtraSlots=allHaveDayTargets?Math.max(0,slots.length-exactDayTotal):null;
+ const doubleTargets=new Map(active.map(p=>[p.id,requiredExtraSlots===null?0:requiredExtraSlots*Math.max(0,Number(hardTarget(p,'target_days')))/(exactDayTotal||1)]));
+ let assignedExtraSlots=0;
+ const dayAssignments=new Map(),remainingDays=new Set(Array.from({length:n},(_,i)=>i+1));
+ // Fast per-doctor bit masks: avoid repeatedly scanning every prior assignment
+ // for every candidate pattern. A set bit represents a day already assigned.
+ const personIndex=new Map(active.map((p,i)=>[p.id,i]));
+ const assignedDayMask=new Int32Array(active.length),assignedSlotCount=new Int16Array(active.length),assignedDoubleCount=new Int16Array(active.length);
+ const dayBit=Array.from({length:n+1},(_,d)=>d? (1<<(d-1)):0);
+ const conflictMask=Array.from({length:n+1},(_,d)=>{let mask=0;for(let other=1;other<=n;other++){if(other!==d&&((gap>0&&Math.abs(other-d)<gap)||(noConsecutive&&Math.abs(other-d)===1)))mask|=dayBit[other];}return mask;});
+ function popcount32(v){v=v-((v>>>1)&0x55555555);v=(v&0x33333333)+((v>>>2)&0x33333333);return (((v+(v>>>4))&0x0F0F0F0F)*0x01010101)>>>24;}
+ function patternAllowed(pattern){
+  const grouped=groupPattern(pattern);
+  for(const [id,items] of grouped){
+   const idx=personIndex.get(id),person=items[0].person,hasDouble=items.length>1,td=hardTarget(person,'target_days'),ts=hardTarget(person,'target_slots');
+   if(!$('same').checked&&hasDouble)return false;
+   if((assignedDayMask[idx]&conflictMask[items[0].day])!==0)return false;
+   if(hasDouble&&assignedDoubleCount[idx]>=maxDoubles)return false;
+   if(td!==null&&popcount32(assignedDayMask[idx])+1>td)return false;
+   if(ts!==null&&assignedSlotCount[idx]+items.length>ts)return false;
+  }
+  return true;
+ }
+ function applyPattern(day,pattern){
+  dayAssignments.set(day,pattern);remainingDays.delete(day);
+  for(const a of pattern){const id=a.person.id,idx=personIndex.get(id),own=byPerson.get(id),st=stats.get(id);own.push(a);st.slots++;st.days.add(day);assignedSlotCount[idx]++;}
+  for(const [id,items] of groupPattern(pattern)){const idx=personIndex.get(id);if(items.length>1){stats.get(id).doubleDays.add(day);assignedDoubleCount[idx]++;}assignedDayMask[idx]|=dayBit[day];assignedExtraSlots+=Math.max(0,items.length-1);}
+ }
+ function undoPattern(day,pattern){
+  for(const [id,items] of groupPattern(pattern)){const idx=personIndex.get(id),st=stats.get(id),own=byPerson.get(id);assignedExtraSlots-=Math.max(0,items.length-1);assignedDayMask[idx]&=~dayBit[day];if(items.length>1){st.doubleDays.delete(day);assignedDoubleCount[idx]--;}for(const a of items){const ix=own.lastIndexOf(a);if(ix>=0)own.splice(ix,1);st.slots--;assignedSlotCount[idx]--;}if(!own.some(a=>a.day===day))st.days.delete(day);}
+  dayAssignments.delete(day);remainingDays.add(day);
+ }
+ function groupPattern(pattern){const m=new Map();for(const a of pattern){if(!m.has(a.person.id))m.set(a.person.id,[]);m.get(a.person.id).push(a);}return m;}
+ function targetBounds(domains){
+  // Propagate exact quotas across all remaining day-pattern domains until stable.
+  // If a doctor's remaining quota equals the number of dates they could still work,
+  // they must appear on every one of those dates. If all patterns on a date already
+  // include them, they cannot be added to any other date once that quota is filled.
+  let changed=true,passes=0;
+  while(changed&&passes++<active.length*3+8){
+   changed=false;
+   if(requiredExtraSlots!==null){
+    let minExtra=0,maxExtra=0;
+    for(const patterns of domains.values()){
+     let lo=Infinity,hi=0;
+     for(const pat of patterns){const extra=pat.length-groupPattern(pat).size;lo=Math.min(lo,extra);hi=Math.max(hi,extra);}
+     if(!patterns.length)return false;
+     minExtra+=lo;maxExtra+=hi;
+    }
+    const remainingExtra=requiredExtraSlots-assignedExtraSlots;
+    if(remainingExtra<minExtra||remainingExtra>maxExtra)return false;
+    if(remainingExtra===minExtra||remainingExtra===maxExtra){
+     for(const [day,patterns] of domains){
+      const filtered=patterns.filter(pat=>{
+       const extra=pat.length-groupPattern(pat).size;
+       return remainingExtra===minExtra?extra===Math.min(...patterns.map(x=>x.length-groupPattern(x).size)):extra===Math.max(...patterns.map(x=>x.length-groupPattern(x).size));
+      });
+      if(!filtered.length)return false;
+      if(filtered.length!==patterns.length){domains.set(day,filtered);changed=true;}
+     }
+    }
+   }
+   for(const p of active){
+    const st=stats.get(p.id),td=hardTarget(p,'target_days'),ts=hardTarget(p,'target_slots');
+    if(td!==null&&st.days.size>td||ts!==null&&st.slots>ts)return false;
+    const needDays=td===null?null:td-st.days.size,needSlots=ts===null?null:ts-st.slots;
+    const possibleDays=[],forcedDays=[];let maxSlots=0,minSlots=0;
+    for(const [day,patterns] of domains){
+     let minCount=Infinity,maxCount=0;
+     for(const pat of patterns){let count=0;for(const a of pat)if(a.person.id===p.id)count++;minCount=Math.min(minCount,count);maxCount=Math.max(maxCount,count);}
+     if(maxCount>0)possibleDays.push(day);
+     if(minCount>0)forcedDays.push(day);
+     maxSlots+=maxCount;minSlots+=minCount;
+    }
+    if(needDays!==null&&(possibleDays.length<needDays||forcedDays.length>needDays))return false;
+    if(needSlots!==null&&(maxSlots<needSlots||minSlots>needSlots))return false;
+    if(needDays!==null&&(possibleDays.length===needDays||forcedDays.length===needDays)){
+     const possibleSet=new Set(possibleDays),forcedSet=new Set(forcedDays);
+     for(const [day,patterns] of domains){
+      const mustInclude=possibleDays.length===needDays&&possibleSet.has(day);
+      const mustExclude=forcedDays.length===needDays&&!forcedSet.has(day);
+      if(!mustInclude&&!mustExclude)continue;
+      const filtered=patterns.filter(pat=>{
+       const present=pat.some(a=>a.person.id===p.id);
+       return mustInclude?present:!present;
+      });
+      if(!filtered.length)return false;
+      if(filtered.length!==patterns.length){domains.set(day,filtered);changed=true;}
+     }
+    }
+   }
+  }
+  for(const patterns of domains.values())if(!patterns.length)return false;
+  return true;
+ }
+ function patternCost(pattern){
+  let score=pattern.reduce((sum,a)=>sum+incrementalCost(a.person,a),0);
+  for(const [id,items] of groupPattern(pattern)){
+   const p=items[0].person,st=stats.get(id),td=hardTarget(p,'target_days'),ts=hardTarget(p,'target_slots');
+   if(td!==null){const before=(st.days.size-td)**2,after=(st.days.size+1-td)**2;score+=32*(after-before)/(td+0.5);}
+   if(ts!==null){const before=(st.slots-ts)**2,after=(st.slots+items.length-ts)**2;score+=24*(after-before)/(ts+0.5);}
+   if(items.length>1){const target=doubleTargets.get(id)||0,before=(st.doubleDays.size-target)**2,after=(st.doubleDays.size+1-target)**2;score+=7*(after-before)/(target+0.5);}
+  }
+  return score;
+ }
+ const failedStates=new Set();
+ function* dfs(){
+  if(cancelSolverRequested)return false;
+  nodes++;
+  if(nodes>limit||performance.now()-startedAt>timeLimitMs)return false;
+  if(nodes%1===0)yield nodes;
+  const stateKey=[...remainingDays].sort((a,b)=>a-b).join(',')+'|'+Array.from(assignedDayMask).join(',')+'|'+Array.from(assignedDoubleCount).join(',')+'|'+Array.from(assignedSlotCount).join(',');
+  if(failedStates.has(stateKey))return false;
+  if(!remainingDays.size){
+   for(const p of active){const st=stats.get(p.id),td=hardTarget(p,'target_days'),ts=hardTarget(p,'target_slots');if(td!==null&&st.days.size!==td||ts!==null&&st.slots!==ts)return false;}
+   result=[...dayAssignments.values()].flat().map(a=>({day:a.day,shift:a.shift,index:a.index,person:a.person}));return true;
+  }
+  let chosenDay=null,chosenPatterns=null,domains=new Map();
+  for(const day of remainingDays){
+   const feasible=[];for(const pat of patternsByDay.get(day)||[])if(patternAllowed(pat))feasible.push(pat);
+   if(!feasible.length){if(deadEnds.length<20)deadEnds.push({day,shift:'ทุกเวรของวันนี้',reasons:{'ไม่มีรูปแบบประจำวันที่ผ่าน Hard Constraints':active.length},byPersonReasons:active.map(p=>({id:p.id,group:p.group,reason:'ไม่มีรูปแบบประจำวันที่ผ่าน Hard Constraints'}))});return false;}
+   domains.set(day,feasible);
+   if(!chosenPatterns||feasible.length<chosenPatterns.length){chosenDay=day;chosenPatterns=feasible;}
+  }
+  if(!targetBounds(domains)){notePrune('เป้าหมายจำนวนวัน/ช่องที่เหลือไม่สามารถทำให้ครบได้');return false;}
+  chosenPatterns.sort((a,b)=>patternCost(a)-patternCost(b));
+  currentSlot={day:chosenDay,shift:'ทั้งวัน'};
+  for(const pattern of chosenPatterns){
+   applyPattern(chosenDay,pattern);
+   const found=yield* dfs();if(found)return true;
+   undoPattern(chosenDay,pattern);
+   if(cancelSolverRequested)return false;
+   if(nodes>limit||performance.now()-startedAt>timeLimitMs)return false;
+  }
+  if(failedStates.size<750000)failedStates.add(stateKey);
+  return false;
+ }
+ const t0=performance.now();let step,ok=false;
+ // Blind Solver mode: no reference assignments, no reference-based seed and no answer-matching score.
+ const iterator=dfs();
+ do{
+  const sliceStart=performance.now();let sliceNodes=0;
+  do{
+   step=iterator.next();sliceNodes++;
+   if(step.done){ok=!!step.value;break;}
+  }while(sliceNodes<800 && performance.now()-sliceStart<12);
+  if(!step.done){
+   const elapsedSeconds=Math.floor((performance.now()-startedAt)/1000);
+   $('solverStatus').textContent=`กำลังค้นหาแบบไม่ใช้ตารางเฉลย… ${nodes.toLocaleString()} ขั้น · ${remainingDays.size} วันคงเหลือ · ${elapsedSeconds}/600 วินาที · ตัดสถานะซ้ำ ${failedStates.size.toLocaleString()}`;
+   await new Promise(resolve=>setTimeout(resolve,0));
+  }
+ }while(!step.done);
+ if(cancelSolverRequested){fail('หยุดการค้นหาตามคำสั่งแล้ว · ไม่มีการบันทึกตารางที่ยังไม่ผ่านเงื่อนไข');return;}
+ if(!ok){
+  const iterator=dfs();
+  // Advance many generator states per browser turn. Batch yielding keeps the
+  // UI responsive without paying a timer delay for every individual search node.
+  do{
+   const sliceStart=performance.now();let sliceNodes=0;
+   do{
+    step=iterator.next();sliceNodes++;
+    if(step.done){ok=!!step.value;break;}
+   }while(sliceNodes<400 && performance.now()-sliceStart<10);
+   if(!step.done){
+    $('solverStatus').textContent=`กำลังค้นหาตารางแบบรายวัน… ${nodes.toLocaleString()} ขั้น · ${remainingDays.size} วันคงเหลือ`;
+    await new Promise(resolve=>setTimeout(resolve,0));
+   }
+  }while(!step.done);
+ }
+ if(!ok){
+  const elapsed=Math.round(performance.now()-t0),totalSlots=slots.length,activeCount=active.length,details=staticDiagnostics();
+  const topDead=deadEnds.slice(-12).reverse();
+  topDead.forEach(d=>{const ranked=Object.entries(d.reasons).sort((a,b)=>b[1]-a[1]).slice(0,3).map(([k,v])=>`${k} (${v} คน)`).join(', ');details.push(`ช่องเวรวันที่ ${d.day} ${d.shift}: ไม่มีผู้สมัครเหลือ · ${ranked}`)});
+  const personTally=new Map(active.map(p=>[p.id,{person:p,counts:{},blockedSlots:0,examples:[]} ]));
+  topDead.forEach(d=>d.byPersonReasons.forEach(x=>{const t=personTally.get(x.id);if(!t)return;t.blockedSlots++;t.counts[x.reason]=(t.counts[x.reason]||0)+1;if(t.examples.length<5)t.examples.push(`วันที่ ${d.day} ${d.shift}: ${x.reason}`)}));
+  const personRows=[...personTally.values()].filter(t=>t.blockedSlots).sort((a,b)=>b.blockedSlots-a.blockedSlots);
+  if(personRows.length){details.push('--- วิเคราะห์แยกรายบุคคล (จากจุดทางตันที่พบระหว่างค้นหา) ---');personRows.forEach(t=>{const p=t.person,why=Object.entries(t.counts).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`${k} ${v} ครั้ง`).join(' / ');details.push(`บุคลากร ${p.id} (กลุ่ม ${p.group}): ถูกตัดสิทธิ์ ${t.blockedSlots} จุดทางตัน · ${why} · ตัวอย่าง: ${t.examples.join('; ')}`)});}
+  const hardRules=rules.filter(r=>r.priority==='hard');if(hardRules.length){details.push('--- Hard Rules ที่ควรตรวจทาน ---');hardRules.forEach(r=>{const scope=r.scope==='all'?'ทุกคน':r.scope==='group'?'กลุ่ม '+r.target:'บุคลากร '+r.target;const dateText=r.dates?.length?'วันที่ '+r.dates.join(', '):r.week!==undefined?'วัน '+['อาทิตย์','จันทร์','อังคาร','พุธ','พฤหัสบดี','ศุกร์','เสาร์'][r.week]:r.value!==undefined?'ค่า '+r.value:'';details.push(`${names[r.type]||r.type} · ${scope} · ${dateText||'ไม่มีรายละเอียดเพิ่ม'}`)});}
+  Object.entries(pruneCounts).sort((a,b)=>b[1]-a[1]).slice(0,3).forEach(([k,v])=>details.push(`${k} (${v.toLocaleString()} ครั้งในระหว่างค้นหา)`));
+  if(!details.length)details.push('ไม่พบ Hard Rule ข้อใดที่ตัดสิทธิ์แบบตรงไปตรงมา แต่เงื่อนไขหลายข้อร่วมกันทำให้จัดไม่ครบ เช่น ระยะห่างเวร เป้าหมายรายคน หรือการกระจายช่องเวร');
+  
+  if(nodes>limit||performance.now()-startedAt>timeLimitMs)return fail(`ยังสรุปผลไม่ได้: Blind Solver หยุดตามขีดจำกัดทรัพยากร (${nodes.toLocaleString()} ขั้น / ${Math.round((performance.now()-startedAt)/1000)} วินาที จากเพดาน 600 วินาที) · บุคลากร ${activeCount} คน · ช่องเวร ${totalSlots} ช่อง · ยังยืนยันไม่ได้ว่ามีคำตอบหรือไม่`,details);
+  return fail(`จัดตารางไม่ได้ภายใต้ Hard Constraints · ตรวจ ${nodes.toLocaleString()} ขั้นแล้วไม่พบคำตอบ · บุคลากร ${activeCount} คน · ช่องเวร ${totalSlots} ช่อง · ใช้เวลา ${elapsed} ms`,details);
+ }
+
+ // Whole-roster objective. No reference roster is hard-coded: default role shares are derived
+ // from target workload and the number of dates each person is eligible to work.
+ function scoreRoster(data){
+  const counts=new Map(active.map(p=>[p.id,{slots:0,days:new Set(),weekendSlots:0,shifts:{'เวรใน':0,'เวรนอก':0}}]));
+  for(const a of data){const c=counts.get(a.person.id);c.slots++;c.days.add(a.day);c.shifts[a.shift]=(c.shifts[a.shift]||0)+1;if(isOffDay(a.day))c.weekendSlots++;}
+  let score=0;
+  for(const sh of shiftNames){const targetMap=shiftTargets.get(sh);for(const p of active){const c=counts.get(p.id),target=targetMap.get(p.id)||0,diff=c.shifts[sh]-target;score+=18*diff*diff/(target+0.75);}}
+  for(const p of active){const c=counts.get(p.id),wt=weekendTargets.get(p.id)||0;score+=9*(c.weekendSlots-wt)*(c.weekendSlots-wt)/(wt+0.75);}
+  // Honour soft date and weekday preferences without allowing them to break Hard Rules.
+  for(const r of rules){if(r.priority!=='soft')continue;
+   if(r.type==='unavailable'){for(const a of data){if(ruleApplies(r,a.person)&&(r.dates||[]).includes(a.day))score+=80;}}
+   if(r.type==='preferred'||r.type==='required'){for(const d of (r.dates||[])){const satisfied=data.some(a=>a.day===d&&ruleApplies(r,a.person));if(satisfied)score-=16;}}
+   if(r.type==='weekday'){for(const a of data){if(ruleApplies(r,a.person)&&weekdayOf(a.day)===r.week)score-=4;}}
+  }
+  return score;
+ }
+ function validRoster(data){
+  if(data.length!==slots.length)return false;
+  const own=new Map(active.map(p=>[p.id,[]]));
+  const seenSlots=new Set();
+  for(const a of data){if(!a.person||!own.has(a.person.id)||isHardUnavailable(a.person,a.day))return false;const key=`${a.day}|${a.shift}|${a.index}`;if(seenSlots.has(key))return false;seenSlots.add(key);own.get(a.person.id).push(a);}
+  for(const p of active){const a=own.get(p.id),byDay=new Map();for(const x of a){if(!byDay.has(x.day))byDay.set(x.day,[]);byDay.get(x.day).push(x);}
+   let doubleDays=0;const dateList=[...byDay.keys()].sort((x,y)=>x-y);
+   for(const [d,items] of byDay){const namesOnDay=items.map(x=>x.shift);if(new Set(namesOnDay).size!==namesOnDay.length)return false;if(!$('same').checked&&items.length>1)return false;if(items.length>1)doubleDays++;}
+   if(doubleDays>maxDoubles)return false;
+   for(let i=1;i<dateList.length;i++){const diff=dateList[i]-dateList[i-1];if(gap&&diff<gap)return false;if(noConsecutive&&diff===1)return false;}
+   const td=hardTarget(p,'target_days'),ts=hardTarget(p,'target_slots');if(td!==null&&dateList.length!==td)return false;if(ts!==null&&a.length!==ts)return false;
+  }
+  for(const q of hardReq){if(!data.some(a=>a.day===q.day&&ruleApplies(q.rule,a.person)))return false;}
+  return true;
+ }
+ function seededRandom(){let seed=((year*1000003)+(month+1)*9176+slots.length*131+active.reduce((s,p)=>s+[...p.id].reduce((a,c)=>a+c.charCodeAt(0),0),0))>>>0;return()=>{seed^=seed<<13;seed^=seed>>>17;seed^=seed<<5;return (seed>>>0)/4294967296;};}
+ const rand=seededRandom();
+ let current=result.map(a=>({...a})),best=current.map(a=>({...a}));
+ let currentScore=scoreRoster(current),bestScore=currentScore;
+ // Keep a diverse shortlist of feasible rosters encountered during the same search.
+ const alternativeMap=new Map();
+ const rosterKey=data=>data.map(a=>`${a.day}|${a.shift}|${a.index}|${a.person.id}`).sort().join(';');
+ const rememberAlternative=(data,score)=>{const key=rosterKey(data);if(alternativeMap.has(key))return;alternativeMap.set(key,{key,score,assignments:data.map(a=>({day:a.day,shift:a.shift,person:a.person.id}))});if(alternativeMap.size>80){const worst=[...alternativeMap.values()].sort((a,b)=>a.score-b.score).at(-1);if(worst)alternativeMap.delete(worst.key);}};
+ rememberAlternative(current,currentScore);
+ const baseScore=currentScore,iterations=Math.min(30000,Math.max(9000,slots.length*480));
+ // Simulated annealing uses three neighbourhood moves: reassign one slot, swap two
+ // doctors, or rotate three doctors. Reassignment is essential because a pure swap
+ // preserves each person's slot total and cannot correct an uneven total workload.
+ for(let i=0;i<iterations;i++){
+  const temperature=26*(1-i/iterations)+0.2,move=rand();
+  let restore=()=>{};
+  if(move<0.48){
+   const first=Math.floor(rand()*current.length),from=current[first].person;
+   const to=active[Math.floor(rand()*active.length)];if(to.id===from.id)continue;
+   const old=current[first];current[first]={...old,person:to};restore=()=>{current[first]=old};
+  }else if(move<0.93){
+   const first=Math.floor(rand()*current.length);let second=Math.floor(rand()*current.length);
+   if(rand()<0.7){for(let tries=0;tries<8&&current[second].shift===current[first].shift;tries++)second=Math.floor(rand()*current.length);}
+   if(first===second||current[first].person.id===current[second].person.id)continue;
+   const a=current[first],b=current[second];current[first]={...a,person:b.person};current[second]={...b,person:a.person};restore=()=>{current[first]=a;current[second]=b};
+  }else{
+   const first=Math.floor(rand()*current.length),second=Math.floor(rand()*current.length),third=Math.floor(rand()*current.length);
+   if(first===second||first===third||second===third)continue;
+   const a=current[first],b=current[second],c=current[third];
+   if(a.person.id===b.person.id||b.person.id===c.person.id||a.person.id===c.person.id)continue;
+   current[first]={...a,person:c.person};current[second]={...b,person:a.person};current[third]={...c,person:b.person};
+   restore=()=>{current[first]=a;current[second]=b;current[third]=c};
+  }
+  if(validRoster(current)){
+   const nextScore=scoreRoster(current),delta=nextScore-currentScore;
+   if(delta<=0||rand()<Math.exp(-delta/temperature)){
+    currentScore=nextScore;
+    rememberAlternative(current,currentScore);
+    if(nextScore<bestScore-1e-8){bestScore=nextScore;best=current.map(x=>({...x}));}
+   }else restore();
+  }else restore();
+ }
+ result=best.map(a=>({day:a.day,shift:a.shift,person:a.person.id}));
+ const elapsed=Math.round(performance.now()-t0),weekendByPerson={};
+ for(const p of active){const a=best.filter(x=>x.person.id===p.id);weekendByPerson[p.id]=a.filter(x=>isOffDay(x.day)).length;}
+ const alternatives=[...alternativeMap.values()].sort((a,b)=>a.score-b.score).slice(0,20).map((x,i)=>({...x,number:i+1}));
+ rosterResult={monthKey:`${$('year').value}-${String(month+1).padStart(2,'0')}`,assignments:result,selectedAlternative:0,alternatives,nodes,elapsed,generatedAt:new Date().toISOString(),optimization:{method:'Blind day-based constraint search + simulated annealing',baseScore:+baseScore.toFixed(2),finalScore:+bestScore.toFixed(2),iterations,roleTargets:Object.fromEntries([...shiftTargets].map(([sh,m])=>[sh,Object.fromEntries(m)])),weekendByPerson,weekendTargets:Object.fromEntries(weekendTargets)}};
+ renderRoster();$('solverStatus').className='notice success';$('solverStatus').textContent=`จัดตารางสำเร็จ · ${result.length} ช่องเวร · ผ่าน Hard Constraints · ค้นหาด้วย Blind Solver (ไม่ใช้ตารางอ้างอิง) · ปรับสมดุล ${iterations.toLocaleString()} รอบ · คะแนน ${baseScore.toFixed(1)} → ${bestScore.toFixed(1)}`;saveMonth(true);showTab('dashboard');
+}
+function recommendUnavailableDates(p,data,limit){
+ const applies=r=>ruleApplies(r,p),blocked=[...new Set(rules.filter(r=>r.type==='unavailable'&&r.priority==='hard'&&applies(r)).flatMap(r=>r.dates||[]))];
+ const year=+$('year').value-543,month=+$('month').value,active=staff.filter(x=>x.active);
+ const shifts=['เวรใน','เวรนอก'].slice(0,Math.max(1,+$('inside').value + +$('outside').value));
+ // Rank every requested unavailable date. Do not hide candidates just because the current
+ // partial roster has a nearby assignment; the recommendation is about relaxing the request.
+ const ranked=blocked.map(day=>{
+  const weekday=new Date(year,month,day).getDay();
+  let scarcity=0,otherCounts=[];
+  for(const shift of shifts){
+   const others=active.filter(q=>q.id!==p.id&&!rules.some(r=>r.type==='unavailable'&&r.priority==='hard'&&ruleApplies(r,q)&&(r.dates||[]).includes(day)));
+   otherCounts.push(others.length);scarcity+=1/(others.length+1);
+  }
+  return {day,score:scarcity,minOthers:Math.min(...otherCounts),alsoWeekdayBlocked};
+ }).sort((a,b)=>Number(b.alsoWeekdayBlocked)-Number(a.alsoWeekdayBlocked)||b.score-a.score||a.day-b.day);
+ return ranked.slice(0,Math.max(1,Math.min(8,limit||5)));
+}
+function workloadGuidance(p,data){
+ const own=data.filter(x=>x.person===p.id),actualDays=new Set(own.map(x=>x.day)).size,actualSlots=own.length;
+ const applies=r=>r.scope==='all'||(r.scope==='person'&&r.target===p.id)||(r.scope==='group'&&r.target===p.group);
+ const hardDays=rules.filter(r=>r.type==='target_days'&&r.priority==='hard'&&applies(r));
+ const hardSlots=rules.filter(r=>r.type==='target_slots'&&r.priority==='hard'&&applies(r));
+ const metric=hardDays.length?'days':hardSlots.length?'slots':p.unit;
+ const target=hardDays.length?+hardDays[hardDays.length-1].value:hardSlots.length?+hardSlots[hardSlots.length-1].value:+p.target;
+ const actual=metric==='slots'?actualSlots:actualDays,unit=metric==='slots'?'ช่องเวร':'วันขึ้นเวร';
+ const delta=target-actual;
+ if(!Number.isFinite(target)||target<0)return '<span class="muted">ยังไม่ได้กำหนดเป้าหมาย</span>';
+ const unavailable=[...new Set(rules.filter(r=>r.type==='unavailable'&&r.priority==='hard'&&applies(r)).flatMap(r=>r.dates||[]))].sort((a,b)=>a-b);
+ const weekdayRules=rules.filter(r=>r.type==='weekday'&&r.priority==='hard'&&applies(r)).map(r=>['อา.','จ.','อ.','พ.','พฤ.','ศ.','ส.'][r.week]);
+ const tips=[];
+ if(unavailable.length){
+  const suggested=recommendUnavailableDates(p,data,5);
+  if(suggested.length){
+   tips.push(`<b>วันที่ควรพิจารณาปลดข้อห้ามก่อน:</b> ${suggested.map(x=>`${x.day} · คนอื่นรับได้ ${x.minOthers} คน/ช่อง`).join(' | ')}`);
+  }else tips.push(`มีข้อห้ามขึ้นเวรวันที่ ${unavailable.join(', ')} แต่ยังจัดอันดับวันปลดไม่ได้`);
+ }
+ if(delta===0){
+  const status=`<span class="chip success">ครบเป้าหมาย ${target} ${unit}</span>`;
+  return status+(tips.length?`<div class="sub">${tips.join('<br>')}<br><span class="muted">รายการนี้เป็นวันที่ควรทดลองพิจารณาปลด ไม่ใช่ข้อสรุปว่าจำเป็นต้องปลดทุกวัน</span></div>`:'');
+ }
+ if(delta>0){
+  if(!unavailable.length)tips.push('ไม่พบ Hard Rule ประเภทห้ามขึ้นเวรที่ปลดได้โดยตรง');
+  if(weekdayRules.length)tips.push(`ทบทวนข้อกำหนดวันในสัปดาห์ (${weekdayRules.join(', ')})`);
+  const spacing=standard.find(x=>x.id==='spacing'&&x.on);if(spacing)tips.push(`ตรวจระยะห่างขั้นต่ำ ${spacing.value} วัน`);
+  const dbl=standard.find(x=>x.id==='double'&&x.on);if(dbl)tips.push(`พิจารณาเพิ่มเพดานเวรคู่จาก ${dbl.value} วัน/คน หากยอมรับได้`);
+  tips.push(`หากปลดข้อห้ามไม่ได้ ให้พิจารณาลดเป้าหมายจาก ${target} เป็น ${actual} ${unit}`);
+  return `<span class="chip warn">ขาด ${delta} ${unit}</span><div class="sub">${tips.join('<br>')}<br><span class="muted">จำนวนคนอื่นเป็นการนับผู้ที่ไม่ติด Hard Rule วันเดียวกันเท่านั้น ยังไม่รวมเงื่อนไขระยะห่างและข้อจำกัดร่วมทั้งหมด ต้องทดลองจัดใหม่และตรวจผลอีกครั้ง</span></div>`;
+ }
+ return `<span class="chip warn">เกินเป้าหมาย ${Math.abs(delta)} ${unit}</span><div class="sub">${tips.join('<br>')||`ตรวจสอบการตั้งค่าเป้าหมายบังคับ ${target} กับผลจริง ${actual} ${unit}; หากต้องการผลจริงเท่านี้ให้แก้เป้าหมายก่อนจัดใหม่`}</div>`;
+}
+function renderRoster(){
+ const out=$('rosterOutput');if(!rosterResult||!Array.isArray(rosterResult.assignments)){out.innerHTML='';$('exportRoster').disabled=true;return}
+ $('solverStatus').className='notice success';$('solverStatus').textContent=`มีผลการจัดเวรของเดือน ${rosterResult.monthKey} · ${rosterResult.assignments.length} ช่องเวร`;
+ const data=rosterResult.assignments,byDay={};data.forEach(a=>{byDay[a.day]??={};byDay[a.day][a.shift]??=[];byDay[a.day][a.shift].push(a.person)});
+ const rows=Array.from({length:days()},(_,i)=>{const d=i+1,v=byDay[d]||{};return `<tr><td>${d}</td><td>${(v['เวรใน']||[]).join(', ')||'—'}</td><td>${(v['เวรนอก']||[]).join(', ')||'—'}</td><td>${holidays.has(d)?'วันหยุด':''}</td></tr>`}).join('');
+ const roleTargets=rosterResult.optimization?.roleTargets||{},summary=staff.filter(p=>p.active).map(p=>{const a=data.filter(x=>x.person===p.id),ins=a.filter(x=>x.shift==='เวรใน').length,outs=a.filter(x=>x.shift==='เวรนอก').length,weekend=a.filter(x=>isOffDay(x.day));return `<tr><td>${escapeHtml(p.id)}</td><td>${ins} / ${(roleTargets['เวรใน']?.[p.id]??0).toFixed(1)}</td><td>${outs} / ${(roleTargets['เวรนอก']?.[p.id]??0).toFixed(1)}</td><td>${weekend.length}</td><td>${new Set(weekend.map(x=>x.day)).size}</td><td>${new Set(a.map(x=>x.day)).size}</td><td>${a.length}</td><td>${workloadGuidance(p,data)}</td></tr>`}).join('');
+ const doubles=new Map(staff.filter(p=>p.active).map(p=>[p.id,[]]));const daily={};data.forEach(a=>{daily[a.day]??={};daily[a.day][a.shift]??=[];daily[a.day][a.shift].push(a.person)});Object.entries(daily).forEach(([d,v])=>{(v['เวรใน']||[]).filter(id=>(v['เวรนอก']||[]).includes(id)).forEach(id=>{doubles.set(id,[...(doubles.get(id)||[]),+d])})});const totalPairDays=Object.values(daily).filter(v=>(v['เวรใน']||[]).some(id=>(v['เวรนอก']||[]).includes(id))).length;const doubleSummary=`<h3>สรุปวันที่รับเวรคู่ · ${totalPairDays} วัน</h3><div class="tablewrap"><table class="table"><thead><tr><th>บุคลากร</th><th>วันที่รับทั้งเวรในและเวรนอก</th><th>จำนวนวัน</th></tr></thead><tbody>${[...doubles.entries()].sort((a,b)=>a[0].localeCompare(b[0])).map(([id,ds])=>`<tr><td><b>${escapeHtml(id)}</b></td><td>${ds.length?ds.sort((a,b)=>a-b).join(', '):'—'}</td><td>${ds.length}</td></tr>`).join('')}</tbody></table></div>`;
+ const opt=rosterResult.optimization;const optNote=opt?`<div class="notice" style="margin:10px 0">ปรับสมดุลด้วย ${opt.method} · คะแนนความไม่สมดุล ${opt.baseScore.toFixed(1)} → ${opt.finalScore.toFixed(1)} (คะแนนต่ำลงหมายถึงสมดุลขึ้น) · ${opt.iterations.toLocaleString()} รอบ · จำนวนวัน/ช่องรวมของแต่ละคนเป็น Hard Constraint ต้องได้ตรงเป้า; การแบ่งเวรใน/นอกและวันหยุดเป็นเป้าหมายเสริมแบบ Soft</div>`:'';const alternatives=Array.isArray(rosterResult.alternatives)?rosterResult.alternatives:[];
+ const alternativesHtml=alternatives.length?`<section class="panel" style="margin:14px 0;background:#f8faff"><div class="row between"><div><h3 style="margin:0">ตัวเลือกตาราง (${alternatives.length} แบบที่ค้นพบ)</h3><p class="sub" style="margin:3px 0 10px">ทุกแบบผ่าน Hard Constraints · เรียงตามคะแนนความสมดุลจากน้อยไปมาก · ไม่ใช่การรับประกันว่าพบทุกคำตอบที่เป็นไปได้</p></div><span class="chip soft">เลือกได้ 1 แบบ</span></div><div class="tablewrap"><table class="table"><thead><tr><th>ตัวเลือก</th><th>คะแนน</th><th>ความแตกต่าง</th><th>การใช้งาน</th></tr></thead><tbody>${alternatives.map((a,i)=>`<tr><td><b>แบบที่ ${i+1}</b>${i===0?' · คะแนนดีที่สุด':''}${rosterResult.selectedAlternative===i?' · <span style="color:var(--green)">กำลังใช้งาน</span>':''}</td><td>${a.score.toFixed(2)}</td><td>${i===0?'—':`${a.assignments.filter((x,j)=>{const b=alternatives[0].assignments[j];return !b||x.day!==b.day||x.shift!==b.shift||x.person!==b.person}).length} ช่องต่างจากแบบแรก`}</td><td><button class="small ${rosterResult.selectedAlternative===i?'primary':''}" data-roster-alternative="${i}" ${rosterResult.selectedAlternative===i?'disabled':''}>${rosterResult.selectedAlternative===i?'เลือกอยู่':'ดู/เลือกตารางนี้'}</button></td></tr>`).join('')}</tbody></table></div></section>`:`<div class="notice">ยังไม่มีตัวเลือกสำรอง</div>`;
+ out.innerHTML=optNote+alternativesHtml+`<h3>ตารางรายวัน</h3><div class="tablewrap"><table class="table"><thead><tr><th>วันที่</th><th>เวรใน</th><th>เวรนอก</th><th>หมายเหตุ</th></tr></thead><tbody>${rows}</tbody></table></div>${doubleSummary}<h3>สรุปรายบุคคล</h3><div class="tablewrap"><table class="table"><thead><tr><th>บุคลากร</th><th>เวรในจริง/เป้า</th><th>เวรนอกจริง/เป้า</th><th>เวรวันหยุด (ช่อง)</th><th>วันหยุด</th><th>วันขึ้นเวร</th><th>ช่องรวม</th><th>เทียบเป้าหมายและแนวทางปรับ</th></tr></thead><tbody>${summary}</tbody></table></div><p class="sub">ค้นหา ${rosterResult.nodes.toLocaleString()} nodes · ${rosterResult.elapsed} ms</p>`;$('exportRoster').disabled=false;
+}
+document.addEventListener('click',e=>{const btn=e.target.closest('[data-roster-alternative]');if(!btn||!rosterResult)return;const index=Number(btn.dataset.rosterAlternative),alt=rosterResult.alternatives?.[index];if(!alt)return;rosterResult.assignments=alt.assignments.map(a=>({...a}));rosterResult.selectedAlternative=index;saveMonth(true);renderRoster();$('solverStatus').className='notice success';$('solverStatus').textContent=`เลือกตารางแบบที่ ${index+1} แล้ว · ${alt.assignments.length} ช่องเวร · ผ่าน Hard Constraints`;});
+function exportRosterCsv(){
+ if(!rosterResult)return;const lines=['date,shift,staff'];rosterResult.assignments.forEach(a=>lines.push(`${rosterResult.monthKey}-${String(a.day).padStart(2,'0')},${a.shift},${a.person}`));download('doctor_roster_'+rosterResult.monthKey+'.csv','\ufeff'+lines.join('\n'));
+}
+
+function monthKey(){return `${$('year').value}-${String(+$('month').value+1).padStart(2,'0')}`}
+let activeMonthKey=null;
+function saveMonth(silent=true){
+ const key=activeMonthKey||monthKey();
+ const all=JSON.parse(safeStorage.getItem('doctorRosterStudioMonths')||'{}');
+ const snapshot=config();
+ // Month/year controls already contain the newly selected value when change fires.
+ // Save the outgoing state under its original key and preserve that key's period metadata.
+ const [keyYear,keyMonth]=key.split('-').map(Number);
+ snapshot.period={...snapshot.period,year:keyYear,month:keyMonth};
+ all[key]={...snapshot,staff:JSON.parse(JSON.stringify(staff)),rules:JSON.parse(JSON.stringify(rules)),standardRules:JSON.parse(JSON.stringify(standard)),monthKey:key};
+ safeStorage.setItem('doctorRosterStudioMonths',JSON.stringify(all));
+ if(!silent)alert('บันทึกข้อมูลเดือนนี้แล้ว');
+}
+function loadMonth(){
+ activeMonthKey=monthKey();
+ const all=JSON.parse(safeStorage.getItem('doctorRosterStudioMonths')||'{}');
+ let v=all[activeMonthKey];
+ // Keep legacy month data even if its period metadata was written incorrectly.
+ // The storage key is authoritative; saveMonth() repairs period metadata on the next save.
+ if(v){
+  const yearStore=JSON.parse(safeStorage.getItem('doctorRosterStudioHolidaysByYear')||'{}');
+  apiHolidays=yearStore[String(+$('year').value-543)]||v.period?.apiHolidays||{};
+  if(v.period?.customHolidays)customHolidays=new Set(v.period.customHolidays);
+  else {
+   const legacy=v.period?.holidays||[];
+   const oldBadSeed=[3,4,10,11,13,16,17,18,23,24,25,31];
+   customHolidays=monthKey()==='2569-10'?new Set(legacy.filter(d=>!oldBadSeed.includes(d))):new Set(legacy);
+  }
+  rebuildHolidaySet();
+  rosterResult=v.rosterResult||null;
+  staff=(Array.isArray(v.staff)?v.staff:staff).map(p=>({...p,targetInside:p.targetInside??null,targetOutside:p.targetOutside??null}));
+  rules=Array.isArray(v.rules)?v.rules:[];
+  standard=Array.isArray(v.standardRules)?v.standardRules:standard;
+  $('sat').checked=v.period?.weekends?.saturday??true;$('sun').checked=v.period?.weekends?.sunday??true;
+  $('inside').value=v.shifts?.inside??1;$('outside').value=v.shifts?.outside??1;$('same').checked=v.shifts?.allowSamePersonSameDay??true;
+ }else{
+  // A newly selected month starts clean; the original October example remains only in October.
+  holidays=new Set();rosterResult=null;const yearStore=JSON.parse(safeStorage.getItem('doctorRosterStudioHolidaysByYear')||'{}');apiHolidays=yearStore[String(+$('year').value-543)]||{};customHolidays=new Set();rules=[];staff=[...Array.from({length:6},(_,i)=>({id:'R'+(21+i),group:'A',target:6,unit:'days',targetInside:null,targetOutside:null,active:true})),...Array.from({length:3},(_,i)=>({id:'R'+(31+i),group:'B',target:5,unit:'days',targetInside:null,targetOutside:null,active:true}))];
+  standard=[{id:'spacing',name:'ระยะห่างขั้นต่ำระหว่างวันขึ้นเวร',desc:'วันขึ้นเวรต้องห่างกันอย่างน้อย 2 วัน',value:2,on:true},{id:'double',name:'เวรคู่ใน+นอกวันเดียวกัน',desc:'จำกัดไม่เกิน 2 วันต่อคนต่อเดือน (ปรับได้ตามนโยบาย)',value:2,on:true},{id:'consecutive',name:'ห้ามขึ้นเวรติดกัน',desc:'ห้ามวันขึ้นเวรต่อเนื่อง',value:1,on:true}];
+  $('sat').checked=true;$('sun').checked=true;$('inside').value=1;$('outside').value=1;$('same').checked=true;
+ }
+ const hasApi=Object.keys(apiHolidays).some(k=>k.startsWith(String(+$('year').value-543)+'-'));
+ if($('holidayStatus')){$('holidayStatus').textContent=hasApi?`มีข้อมูลวันหยุดจาก API สำหรับปี ${$('year').value} แล้ว`:'ยังไม่ได้ดึงข้อมูลวันหยุดจาก API · กดอัปเดตเพื่อดึงตามปีที่เลือก';$('holidayStatus').className=hasApi?'notice success':'notice'}
+ calendar();staffRender();groupsRender();rulesRender();standardRender();targets();dashboardRender();renderRoster();
+}
+let dashStartDay=1;
+function showTab(tab){document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('hidden',x.id!==tab));if(tab==='dashboard')dashboardRender()}
+function dashboardRender(){
+ const active=staff.filter(s=>s.active),n=days(),data=rosterResult?.assignments||[],hasResult=!!(rosterResult&&Array.isArray(rosterResult.assignments));
+ const totalSlots=n*(+$('inside').value + +$('outside').value),filled=data.length,peopleCount=active.length;
+ const dayNames=['อา','จ','อ','พ','พฤ','ศ','ส'],monthLabel=`${months[+$('month').value]} ${$('year').value}`;
+ $('dashMetrics').innerHTML=[['ช่องเวรที่จัดแล้ว',hasResult?`${filled}/${totalSlots}`:'—'],['บุคลากรที่ใช้งาน',`${peopleCount} คน`],['ความครบถ้วน',hasResult&&totalSlots?`${Math.round(filled/totalSlots*100)}%`:'—'],['ช่องที่ยังขาด',hasResult?Math.max(0,totalSlots-filled):'—']].map(([a,b])=>`<div class="dash-kpi"><b>${b}</b><span>${a}</span></div>`).join('');
+ $('dashPeriod').textContent=monthLabel;
+ const start=Math.max(1,Math.min(n-13,dashStartDay||1)),end=Math.min(n,start+13);dashStartDay=start;
+ const headDays=Array.from({length:end-start+1},(_,i)=>start+i);
+ $('dashCalHead').innerHTML=`<tr><th>บุคลากร</th>${headDays.map(d=>{const dt=new Date(+$('year').value-543,+$('month').value,d);return `<th><span class="daynum">${d}</span><span class="weekday">${dayNames[dt.getDay()]}</span></th>`}).join('')}</tr>`;
+ const shiftsByPerson=new Map(active.map(p=>[p.id,{}]));data.forEach(a=>{const m=shiftsByPerson.get(a.person);if(m){m[a.day]??=[];m[a.day].push(a.shift)}});
+ $('dashCalBody').innerHTML=active.map(p=>`<tr><td><b>${escapeHtml(p.id)}</b></td>${headDays.map(d=>{const sh=shiftsByPerson.get(p.id)?.[d]||[];const hasInside=sh.includes('เวรใน'),hasOutside=sh.includes('เวรนอก');const label=hasInside&&hasOutside?'นอก/ใน':hasInside?'ใน':hasOutside?'นอก':'';return `<td>${label?`<span class="dash-shift">${label}</span>`:'<span class="dash-empty">—</span>'}</td>`}).join('')}</tr>`).join('')||`<tr><td colspan="${headDays.length+1}">ไม่มีบุคลากรที่เปิดใช้งาน</td></tr>`;
+ $('dashLegend').innerHTML='<span>ใน = เวรใน</span><span>นอก = เวรนอก</span><span>— = ไม่มีเวร</span><span>แสดงช่วงวันที่ '+start+'–'+end+'</span>';
+ $('dashStaff').innerHTML=active.map(p=>{const a=data.filter(x=>x.person===p.id),rt=rosterResult?.optimization?.roleTargets||{},weekend=a.filter(x=>isOffDay(x.day));return `<tr><td><b>${escapeHtml(p.id)}</b></td><td>${a.filter(x=>x.shift==='เวรใน').length} / ${(rt['เวรใน']?.[p.id]??0).toFixed(1)}</td><td>${a.filter(x=>x.shift==='เวรนอก').length} / ${(rt['เวรนอก']?.[p.id]??0).toFixed(1)}</td><td>${weekend.length}</td><td>${new Set(weekend.map(x=>x.day)).size}</td><td>${new Set(a.map(x=>x.day)).size}</td><td><b>${a.length}</b></td><td>${workloadGuidance(p,data)}</td></tr>`}).join('')||'<tr><td colspan="6">ไม่มีข้อมูลบุคลากร</td></tr>';
+ const doubleByPerson=new Map();const byDayShift=new Map();data.forEach(a=>{const k=String(a.day);if(!byDayShift.has(k))byDayShift.set(k,{});(byDayShift.get(k)[a.shift]??=[]).push(a.person)});const doubleRows=[];for(const [day,shifts] of byDayShift){const ins=shifts['เวรใน']||[],outs=shifts['เวรนอก']||[];ins.filter(id=>outs.includes(id)).forEach(id=>{if(!doubleByPerson.has(id))doubleByPerson.set(id,[]);doubleByPerson.get(id).push(+day);doubleRows.push({day:+day,person:id})})}doubleRows.sort((a,b)=>a.day-b.day||a.person.localeCompare(b.person));$('dashDoubleCount').textContent=`${doubleRows.length} วัน-คน`; $('dashDoubleSummary').innerHTML=hasResult?`<table class="table"><thead><tr><th>บุคลากร</th><th>วันที่รับเวรคู่</th><th>จำนวนวัน</th></tr></thead><tbody>${active.map(p=>{const ds=doubleByPerson.get(p.id)||[];return `<tr><td><b>${escapeHtml(p.id)}</b></td><td>${ds.length?ds.sort((a,b)=>a-b).join(', '):'—'}</td><td>${ds.length}</td></tr>`}).join('')}</tbody></table><p class="sub">วันที่รับเวรคู่ทั้งหมด: ${doubleRows.length?doubleRows.map(x=>x.day).sort((a,b)=>a-b).join(', '):'ไม่มี'}</p>`:'<div class="muted">จะแสดงวันที่รับเวรคู่หลังจัดตารางสำเร็จ</div>';
+ $('dashStatusPill').textContent=hasResult?'จัดสำเร็จ':'ยังไม่จัด';$('dashStatusText').textContent=hasResult?`ผ่าน Hard Constraints ที่ระบบรองรับ · ${filled} ช่องเวร`:'กด “จัดตารางเวร” เพื่อสร้าง Dashboard จากผลลัพธ์จริง';$('dashGenerated').textContent=hasResult&&rosterResult.generatedAt?`คำนวณเมื่อ ${new Date(rosterResult.generatedAt).toLocaleString('th-TH')}`:'';
+ $('dashGoResult').textContent=hasResult?'เปิดตารางเวรฉบับเต็ม':'ไปหน้าจัดตาราง';$('dashCoverageTitle').textContent=`สรุปเวรวันที่ ${start} ${months[+$('month').value]}`;
+ const dayAssignments=data.filter(a=>a.day===start),shiftNames=[...new Set([...data.map(a=>a.shift)])];$('dashCoverage').innerHTML=hasResult?(shiftNames.map(sh=>{const names=dayAssignments.filter(a=>a.shift===sh).map(a=>escapeHtml(a.person));return `<div class="dash-coverage-row"><span>${escapeHtml(sh)}</span><b>${names.join(', ')||'ยังไม่มีผู้รับเวร'}</b></div>`}).join('')||'<div class="muted">ไม่มีประเภทเวร</div>'):'<div class="muted">จะแสดงรายชื่อผู้ขึ้นเวรเมื่อจัดตารางสำเร็จ</div>';
+ const apiCount=currentApiHolidays().length,customCount=customHolidays.size,ruleCount=rules.length;
+ $('dashRules').innerHTML=`<div class="dash-coverage-row"><span>กฎที่กำหนด</span><b>${ruleCount} ข้อ</b></div><div class="dash-coverage-row"><span>วันหยุดจาก API</span><b>${apiCount} วัน</b></div><div class="dash-coverage-row"><span>วันหยุดพิเศษ</span><b>${customCount} วัน</b></div><div class="dash-coverage-row"><span>กฎมาตรฐานที่เปิด</span><b>${standard.filter(x=>x.on).length} ข้อ</b></div>`;
+ $('dashPrev').disabled=start<=1;$('dashNext').disabled=end>=n;
+}
+
+function init(){
+ months.forEach((m,i)=>$('month').add(new Option(m,i)));
+ $('month').value=9;
+ // Attach UI handlers before restoring/rendering saved data so a stale dashboard
+ // cannot abort initialization and leave every button inert.
+ $('month').onchange=()=>{saveMonth(true);activeMonthKey=monthKey();loadMonth()};
+ $('year').onchange=()=>{saveMonth(true);activeMonthKey=monthKey();loadMonth()};
+ $('sat').onchange=()=>{calendar();dashboardRender()};$('sun').onchange=()=>{calendar();dashboardRender()};
+ $('updateHolidays').onclick=updateThaiHolidays;
+ $('addStaff').onclick=()=>{let max=Math.max(20,...staff.map(s=>+s.id.replace(/\D/g,'')));staff.push({id:'R'+(max+1),group:'A',target:6,unit:'days',targetInside:null,targetOutside:null,active:true});invalidateRoster();staffRender();groupsRender();targets();dashboardRender()};
+ $('addRule').onclick=openModal;$('type').onchange=()=>{modalForm();renderRuleDatePicker()};$('scope').onchange=()=>{modalForm();renderRuleDatePicker()};$('target').onchange=renderRuleDatePicker;$('priority').onchange=renderRuleDatePicker;$('cancel').onclick=()=>{$('modal').classList.remove('show');editingRuleIndex=null};
+ $('add').onclick=()=>{let t=$('type').value,r={scope:$('scope').value,target:$('scope').value==='all'?'all':$('target').value,type:t,priority:$('priority').value};if(['unavailable','required','preferred'].includes(t)){r.dates=[...picked].sort((a,b)=>a-b);if(!r.dates.length)return alert('เลือกวันที่ก่อนครับ')}if(t==='weekday')r.week=+$('week').value;if(['target_days','target_slots','spacing','consecutive','double'].includes(t))r.value=+$('value').value;const editing=editingRuleIndex!==null,action=editing?'แก้ไข':'เพิ่ม';if(!confirm(`ยืนยัน${action} Rule นี้หรือไม่?\n\n${names[r.type]} · ${r.scope==='all'?'ทุกคน':r.scope==='group'?'กลุ่ม '+r.target:r.target} · ${r.priority==='hard'?'Hard':'Soft'}`))return;if(editing)rules[editingRuleIndex]=r;else rules.push(r);editingRuleIndex=null;invalidateRoster();$('modal').classList.remove('show');rulesRender();dashboardRender();saveMonth(true)};
+ $('check').onclick=checks;
+ $('generate').onclick=()=>{
+  cancelSolverRequested=false;
+  const btn=$('generate');btn.disabled=true;btn.textContent='กำลังคำนวณ…';
+  $('cancelGenerate').disabled=false;
+  $('cancelGenerate').onclick=()=>{cancelSolverRequested=true;$('solverStatus').textContent='กำลังหยุดการค้นหา…';};
+  $('solverStatus').className='notice';$('solverStatus').textContent='กำลังเตรียม Solver…';
+  // Defer CPU work until after the click event has painted the loading state.
+  setTimeout(async()=>{
+   try{await generateRoster()}
+   catch(err){$('solverStatus').className='notice';$('solverStatus').textContent=`ระบบคำนวณเกิดข้อผิดพลาด: ${err&&err.message?err.message:String(err)} · ไม่มีการสร้างหรือบันทึกตารางที่ไม่ผ่านเงื่อนไข`;$('rosterOutput').innerHTML='';$('exportRoster').disabled=true;rosterResult=null;try{saveMonth(true)}catch(_){}}
+   finally{btn.disabled=false;btn.textContent='จัดตารางเวร';$('cancelGenerate').disabled=true;}
+  },0);
+ };
+ $('exportRoster').onclick=exportRosterCsv;
+ $('save').onclick=()=>saveMonth(false);
+ $('json').onclick=()=>download('doctor_roster_rules.json',JSON.stringify(config(),null,2));
+ $('csv').onclick=()=>download('roster_template.csv','date,inside_1,outside_1,holiday\n');
+ $('reset').onclick=()=>{if(confirm('ล้างการตั้งค่าของเดือนนี้และเริ่มใหม่?')){const all=JSON.parse(safeStorage.getItem('doctorRosterStudioMonths')||'{}');delete all[monthKey()];safeStorage.setItem('doctorRosterStudioMonths',JSON.stringify(all));loadMonth()}};
+ document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>showTab(b.dataset.tab));document.querySelectorAll('[data-goto]').forEach(b=>b.onclick=()=>showTab(b.dataset.goto));$('dashGoResult').onclick=()=>showTab('result');$('dashPrev').onclick=()=>{dashStartDay=Math.max(1,dashStartDay-14);dashboardRender()};$('dashNext').onclick=()=>{dashStartDay=Math.min(days()-13,dashStartDay+14);dashboardRender()};$('dashToday').onclick=()=>{dashStartDay=1;dashboardRender()};
+ // Persist changes as they happen, per selected month.
+ document.addEventListener('change',e=>{if(e.target.closest('.tab') && e.target.id!=='month' && e.target.id!=='year'){invalidateRoster();saveMonth(true);dashboardRender()}});
+ const all=JSON.parse(safeStorage.getItem('doctorRosterStudioMonths')||'{}');
+ activeMonthKey=monthKey();
+ if(all[monthKey()])loadMonth();
+ else loadMonth();
+ if(monthKey()==='2569-10'){
+  // Restore the user's explicitly supplied October 2569 rules without changing other months.
+  rules=[
+   {scope:'person',target:'R31',type:'unavailable',priority:'soft',dates:[9,10,11,14,22,23,24,25,31]},
+   {scope:'person',target:'R32',type:'unavailable',priority:'soft',dates:[1,2,3,4,22,23,24,25,29,30,31]},
+   {scope:'person',target:'R33',type:'unavailable',priority:'soft',dates:[4,9,10,11,16,17,18,24,25,31]},
+   {scope:'person',target:'R21',type:'unavailable',priority:'soft',dates:[1,4,5,12,13,14,19,26,31]},
+   {scope:'person',target:'R21',type:'weekday',priority:'soft',week:4},
+   {scope:'person',target:'R22',type:'unavailable',priority:'soft',dates:[6,9,10,11,12,13,20]},
+   {scope:'person',target:'R23',type:'unavailable',priority:'soft',dates:[1,7,11,17,21,24,25]},
+   {scope:'person',target:'R24',type:'unavailable',priority:'soft',dates:[3,6,9,10,11,12,13,18,19,20,21,27]},
+   {scope:'person',target:'R25',type:'unavailable',priority:'soft',dates:[17,18,22,23,24,25,30,31]},
+   {scope:'person',target:'R26',type:'unavailable',priority:'soft',dates:[1,8,15,22,29]}
+  ];
+  // Restore the explicitly supplied October 2569 input constraints.
+  // These are scheduling rules and targets only; no roster assignments are stored or loaded.
+  staff=staff.map(p=>({ ...p,
+   target:/^R2[1-6]$/.test(p.id)?6:/^R3[1-3]$/.test(p.id)?5:p.target,
+   unit:/^R(2[1-6]|3[1-3])$/.test(p.id)?'days':p.unit
+  }));
+  const octoberSpacing=standard.find(x=>x.id==='spacing');
+  if(octoberSpacing){octoberSpacing.value=2;octoberSpacing.on=true;octoberSpacing.desc='วันขึ้นเวรต้องห่างกันอย่างน้อย 2 วัน';}
+  const octoberDouble=standard.find(x=>x.id==='double');
+  if(octoberDouble){octoberDouble.value=2;octoberDouble.on=true;octoberDouble.desc='จำกัดไม่เกิน 2 วันต่อคนต่อเดือน';}
+  const octoberConsecutive=standard.find(x=>x.id==='consecutive');
+  if(octoberConsecutive){octoberConsecutive.on=true;}
+  // The requested policy permits the same person to cover inside and outside on one date.
+  $('same').checked=true;
+  saveMonth(true);
+ }
+ calendar();staffRender();groupsRender();rulesRender();standardRender();targets();dashboardRender();renderRoster();
+
+}
+init();
+</script></body></html>
